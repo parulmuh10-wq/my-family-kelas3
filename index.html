@@ -1,0 +1,3300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Family Explorer — Media Pembelajaran Interaktif Kelas 3 SD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper-ivory: #FAF6EE;
+      --linen-rail: #EFF3EC;
+      --card-white: #FFFFFF;
+      --card-inset: #F4EFE6;
+      --ink-navy: #142133;
+      --ink-slate: #445368;
+      --ink-muted: #64748B;
+      --border-soft: rgba(20, 33, 51, 0.12);
+      --border-strong: rgba(20, 33, 51, 0.24);
+      --cobalt: #1D5FD6;
+      --cobalt-hover: #174EB3;
+      --cobalt-soft: #E8F0FE;
+      --emerald: #15803D;
+      --emerald-soft: #DCFCE7;
+      --marigold: #B45309;
+      --marigold-fill: #F59E0B;
+      --marigold-soft: #FEF3C7;
+      --coral: #C2410C;
+      --coral-soft: #FFEDD5;
+      --shadow-lift: 0 0 0 1px rgba(20, 33, 51, 0.06), 0 2px 6px rgba(20, 33, 51, 0.05), 0 8px 20px -6px rgba(20, 33, 51, 0.08);
+      --shadow-card: 0 0 0 1px rgba(20, 33, 51, 0.08), 0 2px 4px rgba(20, 33, 51, 0.04);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: #DBEAFE;
+      color: var(--ink-navy);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Lexend", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--paper-ivory);
+      color: var(--ink-navy);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .word-display {
+      font-family: "Fredoka", "Lexend", "Segoe UI", sans-serif;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      margin: 0;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* =====================================================================
+       PERSISTENT TOP CLASSROOM WORKBENCH HEADER
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--linen-rail);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 20px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-navy);
+    }
+
+    .brand-sub {
+      font-size: 0.8125rem;
+      color: var(--ink-slate);
+      font-weight: 500;
+    }
+
+    .workbench-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 4px 6px 4px 12px;
+      min-height: 44px;
+    }
+
+    .timer-readout {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink-navy);
+      min-width: 54px;
+    }
+
+    .timer-pill.is-warning {
+      background: var(--marigold-soft);
+      border-color: rgba(180, 83, 9, 0.3);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      min-width: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--card-white);
+      color: var(--ink-navy);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+    }
+
+    .icon-btn:hover {
+      background: #F1F5F9;
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .icon-btn.is-active {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--cobalt-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card-white);
+      color: var(--ink-navy);
+      border-color: var(--border-soft);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #F1F5F9;
+      border-color: var(--border-strong);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 6px 14px;
+      font-size: 0.875rem;
+    }
+
+    /* 7-Stage Classroom Rail */
+    .stage-rail {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    .stage-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--card-white);
+      color: var(--ink-slate);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out), color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+    }
+
+    .stage-tab:hover {
+      background: #FFFFFF;
+      border-color: var(--border-strong);
+      color: var(--ink-navy);
+    }
+
+    .stage-tab:active {
+      transform: scale(0.97);
+    }
+
+    .stage-tab[aria-selected="true"] {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+    }
+
+    .stage-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(20, 33, 51, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .stage-tab[aria-selected="true"] .stage-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .stage-time {
+      font-size: 0.75rem;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       MAIN STAGE WORKSPACE
+       ===================================================================== */
+    .workspace {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 20px 48px;
+    }
+
+    .stage-panel {
+      display: none;
+    }
+
+    .stage-panel.is-active {
+      display: block;
+    }
+
+    /* Teacher Prompt Strip */
+    .teacher-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .teacher-strip-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .teacher-strip-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cobalt);
+    }
+
+    .teacher-strip-quote {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--ink-navy);
+    }
+
+    .teacher-strip-indo {
+      font-size: 0.875rem;
+      color: var(--ink-slate);
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .stage-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      line-height: 1.2;
+    }
+
+    .stage-desc {
+      margin: 4px 0 0;
+      color: var(--ink-slate);
+      font-size: 0.95rem;
+      max-width: 68ch;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--linen-rail);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      min-height: 40px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-slate);
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+
+    .seg-btn:hover {
+      color: var(--ink-navy);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--card-white);
+      color: var(--ink-navy);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Card Surface */
+    .surface-card {
+      background: var(--card-white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lift);
+      padding: 20px;
+    }
+
+    .sub-panel {
+      display: none;
+    }
+
+    .sub-panel.is-active {
+      display: block;
+    }
+
+    /* =====================================================================
+       STAGE 1: OPENING (GUESS WHO / SHOW ME YOUR FAMILY / BRAINSTORM)
+       ===================================================================== */
+    .opening-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .portrait-stage {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--card-inset);
+      border: 1px solid var(--border-soft);
+      aspect-ratio: 16 / 9;
+    }
+
+    .portrait-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .curtain-overlay {
+      position: absolute;
+      inset: 0;
+      background: #17273C;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 12px;
+      transition: opacity 240ms var(--ease-out);
+    }
+
+    .curtain-overlay.is-revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hotspot-dot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      min-height: 36px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid #FFFFFF;
+      background: rgba(20, 33, 51, 0.86);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.8125rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
+    }
+
+    .hotspot-dot:hover, .hotspot-dot.is-active {
+      background: var(--cobalt);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .clue-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .clue-card {
+      background: var(--paper-ivory);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .clue-card.is-revealed {
+      background: var(--emerald-soft);
+      border-color: rgba(21, 128, 61, 0.25);
+    }
+
+    .guess-portrait-mini {
+      width: 112px;
+      height: 112px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      border: 1px solid var(--border-soft);
+      background: var(--paper-ivory);
+    }
+
+    .brainstorm-board {
+      background: #17332A;
+      color: #F8FAFC;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 6px solid #8B5E3C;
+    }
+
+    .brainstorm-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      min-height: 110px;
+      align-content: flex-start;
+    }
+
+    .chalk-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.05rem;
+    }
+
+    .chalk-chip button {
+      background: none;
+      border: none;
+      color: #CBD5E1;
+      font-weight: 700;
+      padding: 0 2px;
+    }
+
+    /* =====================================================================
+       STAGE 2: VOCABULARY FLASHCARDS
+       ===================================================================== */
+    .vocab-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .flashcard {
+      background: var(--card-white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lift);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .flashcard:hover {
+      transform: translateY(-2px);
+    }
+
+    .flashcard-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--paper-ivory);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .flashcard-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .role-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink-navy);
+      border: 1px solid var(--border-soft);
+    }
+
+    .role-badge.is-extra {
+      background: var(--marigold-soft);
+      color: var(--marigold);
+      border-color: rgba(180, 83, 9, 0.25);
+    }
+
+    .flashcard-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .flashcard-word {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      line-height: 1.15;
+    }
+
+    .flashcard-syllable {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--cobalt);
+    }
+
+    .flashcard-indo {
+      font-size: 0.9375rem;
+      color: var(--ink-slate);
+      font-weight: 500;
+    }
+
+    .flashcard-indo.is-hidden {
+      filter: blur(5px);
+      user-select: none;
+    }
+
+    .sentence-strip {
+      background: var(--paper-ivory);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.875rem;
+      color: var(--ink-navy);
+      font-weight: 600;
+      margin-top: auto;
+    }
+
+    .flashcard-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .spotlight-view {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: center;
+      padding: 28px;
+      background: var(--card-white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .spotlight-img {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-lg);
+      object-fit: cover;
+      border: 1px solid var(--border-soft);
+      justify-self: center;
+      background: var(--paper-ivory);
+    }
+
+    .spotlight-word {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    /* =====================================================================
+       STAGE 3: SING TO LEARN
+       ===================================================================== */
+    .sing-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .finger-stage {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .finger-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 8px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-soft);
+      background: var(--paper-ivory);
+      transition: transform 150ms var(--ease-out), border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
+
+    .finger-btn:hover {
+      border-color: var(--cobalt);
+    }
+
+    .finger-btn.is-singing {
+      background: var(--marigold-soft);
+      border-color: var(--marigold-fill);
+      transform: translateY(-4px);
+    }
+
+    .finger-btn img {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .finger-label {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+    }
+
+    .finger-sub {
+      font-size: 0.75rem;
+      color: var(--ink-slate);
+      text-align: center;
+    }
+
+    .yt-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      background: var(--paper-ivory);
+      margin-bottom: 10px;
+    }
+
+    .yt-card:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =====================================================================
+       STAGE 4: 4 INTERACTIVE GAMES
+       ===================================================================== */
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    .match-column {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .match-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      min-height: 112px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-soft);
+      background: var(--card-white);
+      font-weight: 700;
+      font-size: 1.125rem;
+      transition: transform 140ms var(--ease-out), border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+    }
+
+    .match-tile img {
+      width: 78px;
+      height: 78px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+    }
+
+    .match-tile.is-selected {
+      border-color: var(--cobalt);
+      background: var(--cobalt-soft);
+      transform: scale(1.02);
+    }
+
+    .match-tile.is-matched {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      cursor: default;
+    }
+
+    .match-tile.is-wrong {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+    }
+
+    /* Family Tree SVG & Interactive Slots */
+    .tree-workspace {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-top: 14px;
+    }
+
+    .tree-tray {
+      background: var(--paper-ivory);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .tray-token {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-soft);
+      background: var(--card-white);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .tray-token img {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      object-fit: cover;
+    }
+
+    .tray-token.is-selected {
+      border-color: var(--cobalt);
+      background: var(--cobalt-soft);
+    }
+
+    .tray-token.is-used {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .tree-diagram {
+      position: relative;
+      background: #F4F8F2;
+      border: 1px solid rgba(21, 128, 61, 0.2);
+      border-radius: var(--radius-lg);
+      padding: 22px 16px;
+      overflow: hidden;
+    }
+
+    .tree-gen {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tree-gen:last-child {
+      margin-bottom: 0;
+    }
+
+    .tree-slot {
+      width: 136px;
+      min-height: 122px;
+      border-radius: var(--radius-md);
+      border: 2px dashed rgba(21, 128, 61, 0.45);
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      gap: 6px;
+      text-align: center;
+      transition: transform 140ms var(--ease-out), border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+    }
+
+    .tree-slot:hover:not(.is-filled) {
+      border-color: var(--cobalt);
+      background: #FFFFFF;
+    }
+
+    .tree-slot.is-filled {
+      border-style: solid;
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .tree-slot img {
+      width: 62px;
+      height: 62px;
+      border-radius: 999px;
+      object-fit: cover;
+    }
+
+    .tree-slot-hint {
+      font-size: 0.75rem;
+      color: var(--ink-slate);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       STAGE 5: SPEAKING PRACTICE
+       ===================================================================== */
+    .speaking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .dialogue-bubble {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dialogue-bubble.is-a {
+      background: var(--cobalt-soft);
+      border-color: rgba(29, 95, 214, 0.22);
+    }
+
+    .dialogue-bubble.is-b {
+      background: var(--emerald-soft);
+      border-color: rgba(21, 128, 61, 0.22);
+    }
+
+    .survey-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--paper-ivory);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+    }
+
+    .counter-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .counter-val {
+      min-width: 34px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.125rem;
+    }
+
+    /* =====================================================================
+       STAGE 6: MY FAMILY MINI POSTER STUDIO
+       ===================================================================== */
+    .poster-studio {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .poster-sheet {
+      background: #FFFDF8;
+      border: 2px solid var(--ink-navy);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lift);
+    }
+
+    .poster-header {
+      text-align: center;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--cobalt);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--border-soft);
+    }
+
+    .poster-members {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .poster-member {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 104px;
+      text-align: center;
+    }
+
+    .poster-member img {
+      width: 84px;
+      height: 84px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      border: 1px solid var(--border-soft);
+    }
+
+    .poster-member-role {
+      font-family: "Fredoka", sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--ink-navy);
+    }
+
+    .poster-member-name {
+      font-size: 0.8125rem;
+      color: var(--ink-slate);
+    }
+
+    .poster-lines {
+      background: var(--paper-ivory);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink-navy);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-navy);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--paper-ivory);
+      color: var(--ink-navy);
+    }
+
+    /* =====================================================================
+       STAGE 7: QUICK CHECK QUIZ & EXIT TICKET
+       ===================================================================== */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      min-height: 58px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-soft);
+      background: var(--card-white);
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 140ms var(--ease-out), border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--cobalt);
+      background: var(--cobalt-soft);
+    }
+
+    .quiz-opt.is-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .quiz-opt.is-wrong {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--linen-rail);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .star-row {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      color: var(--marigold-fill);
+    }
+
+    .exit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .exit-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-soft);
+      background: var(--paper-ivory);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .exit-chip img {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      object-fit: cover;
+    }
+
+    .exit-chip.is-picked {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    /* =====================================================================
+       TOAST / STATUS FEEDBACK
+       ===================================================================== */
+    .feedback-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .feedback-banner.is-success {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(21, 128, 61, 0.25);
+    }
+
+    .feedback-banner.is-info {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border: 1px solid rgba(29, 95, 214, 0.25);
+    }
+
+    .feedback-banner.is-warn {
+      background: var(--coral-soft);
+      color: var(--coral);
+      border: 1px solid rgba(194, 65, 12, 0.25);
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS & PRINT SUPPORT
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .opening-grid,
+      .sing-layout,
+      .tree-workspace,
+      .speaking-grid,
+      .poster-studio,
+      .quiz-layout,
+      .spotlight-view {
+        grid-template-columns: 1fr;
+      }
+
+      .match-board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+
+      .brand-title {
+        font-size: 1.0625rem;
+      }
+
+      .brand-sub {
+        font-size: 0.75rem;
+      }
+
+      .workspace {
+        padding: 14px 14px 40px;
+      }
+
+      .teacher-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 14px;
+      }
+
+      .segmented {
+        border-radius: 14px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .seg-btn {
+        font-size: 0.875rem;
+        padding: 8px 12px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .timer-pill {
+        max-width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .brand-sub {
+        white-space: normal;
+      }
+
+      .stage-title {
+        font-size: 1.4rem;
+      }
+
+      .portrait-stage {
+        min-height: 270px;
+      }
+
+      .curtain-overlay {
+        padding: 14px;
+        gap: 8px;
+      }
+
+      .surface-card {
+        padding: 14px;
+      }
+
+      .finger-stage {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+
+      .exit-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .spotlight-word {
+        font-size: 2.25rem;
+      }
+    }
+
+    .opening-grid > *,
+    .sing-layout > *,
+    .tree-workspace > *,
+    .speaking-grid > *,
+    .poster-studio > *,
+    .quiz-layout > * {
+      min-width: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+      .topbar, .teacher-strip, .stage-header, .no-print {
+        display: none !important;
+      }
+      .stage-panel {
+        display: none !important;
+      }
+      #panel-poster {
+        display: block !important;
+      }
+      .poster-studio {
+        grid-template-columns: 1fr !important;
+      }
+      .poster-controls {
+        display: none !important;
+      }
+      .poster-sheet {
+        box-shadow: none;
+        border: 2px solid #000000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PERSISTENT TOP CLASSROOM WORKBENCH -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5"></path>
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+              <path d="M9 21v-6a3 3 0 0 1 6 0v6"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">My Family Explorer — Grade 3</div>
+            <div class="brand-sub">Media Pembelajaran Bahasa Inggris SD · Alur 7 Tahap (80 Menit)</div>
+          </div>
+        </div>
+
+        <div class="workbench-controls">
+          <button type="button" class="icon-btn" id="modePacingBtn" aria-pressed="false" title="Ubah mode waktu 80 Menit ke Microteaching 20 Menit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            <span id="modePacingLabel">Mode: 80 Menit</span>
+          </button>
+
+          <div class="timer-pill" id="timerPill" aria-label="Pengatur waktu tahap">
+            <span class="timer-readout tabular" id="timerReadout">05:00</span>
+            <button type="button" class="icon-btn" id="timerToggleBtn" aria-label="Mulai atau jeda timer">Mulai</button>
+            <button type="button" class="icon-btn" id="timerResetBtn" aria-label="Reset timer">Reset</button>
+          </div>
+
+          <button type="button" class="icon-btn" id="soundToggleBtn" aria-pressed="true" title="Aktifkan/nonaktifkan efek suara game">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span>Suara: On</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="stage-rail" aria-label="Tahap Pembelajaran" role="tablist">
+        <button type="button" class="stage-tab" role="tab" aria-selected="true" data-stage="opening">
+          <span class="stage-num">1</span>
+          <span>Opening</span>
+          <span class="stage-time" data-time-80="5m" data-time-20="2m">5m</span>
+        </button>
+        <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="vocab">
+          <span class="stage-num">2</span>
+          <span>Vocabulary</span>
+          <span class="stage-time" data-time-80="10m" data-time-20="3m">10m</span>
+        </button>
+        <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="sing">
+          <span class="stage-num">3</span>
+          <span>Sing to Learn</span>
+          <span class="stage-time" data-time-80="10m" data-time-20="3m">10m</span>
+        </button>
+        <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="games">
+          <span class="stage-num">4</span>
+          <span>4 Games</span>
+          <span class="stage-time" data-time-80="15m" data-time-20="4m">15m</span>
+        </button>
+        <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="speaking">
+          <span class="stage-num">5</span>
+          <span>Speaking</span>
+          <span class="stage-time" data-time-80="15m" data-time-20="3m">15m</span>
+        </button>
+        <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="poster">
+          <span class="stage-num">6</span>
+          <span>Mini Poster</span>
+          <span class="stage-time" data-time-80="15m" data-time-20="2m">15m</span>
+        </button>
+        <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="quiz">
+          <span class="stage-num">7</span>
+          <span>Quick Check</span>
+          <span class="stage-time" data-time-80="10m" data-time-20="3m">10m</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <!-- ===================================================================
+         STAGE 1: OPENING (5 MINUTES)
+         =================================================================== -->
+    <section class="stage-panel is-active" id="panel-opening" role="tabpanel">
+      <div class="teacher-strip">
+        <div class="teacher-strip-copy">
+          <span class="teacher-strip-label">Classroom Instruction — Opening</span>
+          <span class="teacher-strip-quote">"Good morning, everyone! Look at this picture. Who can you see? Today we learn about My Family!"</span>
+          <span class="teacher-strip-indo">Pilih salah satu aktivitas pembuka: Guess Who! (tebak petunjuk), Show Me Your Family! (tunjuk foto), atau Brainstorming.</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="speakText('Good morning, everyone! Look at this picture. Who can you see? Today we are going to learn about My Family!')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Putar Suara Guru
+        </button>
+      </div>
+
+      <div class="stage-header">
+        <div>
+          <h1 class="stage-title">Fun Opening: Meet the Family!</h1>
+          <p class="stage-desc">Bangun rasa ingin tahu siswa Kelas 3 sebelum masuk ke kosakata inti (Immediate Family).</p>
+        </div>
+        <div class="segmented" role="group" aria-label="Pilih opsi pembukaan">
+          <button type="button" class="seg-btn" aria-pressed="true" data-opening-opt="guess">Option A: Guess Who!</button>
+          <button type="button" class="seg-btn" aria-pressed="false" data-opening-opt="photo">Option B: Show Me Your Family!</button>
+          <button type="button" class="seg-btn" aria-pressed="false" data-opening-opt="brainstorm">Option C: Brainstorming</button>
+        </div>
+      </div>
+
+      <!-- Option A: Guess Who -->
+      <div class="sub-panel is-active" id="open-guess">
+        <div class="opening-grid">
+          <div class="surface-card">
+            <div class="portrait-stage" style="aspect-ratio: 4/3;">
+              <img id="openGuessImg" src="./assets/grandfather.jpg" alt="Mystery family member" style="object-fit: contain; background: var(--paper-ivory);" />
+              <div class="curtain-overlay" id="openCurtain">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+                <div style="font-family: 'Fredoka', sans-serif; font-size: 1.5rem; font-weight: 700;">Who Is Hidden Behind the Card?</div>
+                <div style="max-width: 36ch; font-size: 0.95rem; color: #CBD5E1;">Baca petunjuk di samping kanan bersama siswa, lalu klik tombol buka kartu!</div>
+                <button type="button" class="btn btn-primary" id="openRevealBtn">Buka Gambar Rahasia</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card clue-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <h2 style="font-size:1.25rem;">Petunjuk Tebak Tokoh</h2>
+              <span class="tabular" style="font-size:0.85rem; color:var(--ink-slate); font-weight:600;" id="openGuessCounter">Kartu 1 / 4</span>
+            </div>
+
+            <div class="clue-card">
+              <div style="font-size:0.8rem; font-weight:700; color:var(--cobalt); margin-bottom:4px;">CLUE 1</div>
+              <div id="openClue1" style="font-weight:600; font-size:1.05rem;">He is a man.</div>
+            </div>
+
+            <div class="clue-card">
+              <div style="font-size:0.8rem; font-weight:700; color:var(--cobalt); margin-bottom:4px;">CLUE 2</div>
+              <div id="openClue2" style="font-weight:600; font-size:1.05rem;">He is your father's father.</div>
+            </div>
+
+            <div class="clue-card" id="openAnswerCard">
+              <div style="font-size:0.8rem; font-weight:700; color:var(--emerald); margin-bottom:4px;">JAWABAN</div>
+              <div id="openGuessAnswer" style="font-family:'Fredoka',sans-serif; font-size:1.35rem; font-weight:700;">??? (Klik Buka Gambar)</div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" class="btn btn-secondary" id="openSpeakClueBtn">Bacakan Clue</button>
+              <button type="button" class="btn btn-primary" id="openNextGuessBtn">Tebakan Berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Option B: Show Me Your Family -->
+      <div class="sub-panel" id="open-photo">
+        <div class="opening-grid">
+          <div class="surface-card">
+            <div class="portrait-stage" id="familyPhotoStage">
+              <img id="showFamilyImg" src="./assets/family_portrait.jpg" alt="Potret keluarga besar bersama di halaman rumah" />
+              <button type="button" class="hotspot-dot" style="left:33%; top:31%;" data-person="Grandfather" data-say="He is grandfather.">Grandfather</button>
+              <button type="button" class="hotspot-dot" style="left:45%; top:37%;" data-person="Grandmother" data-say="She is grandmother.">Grandmother</button>
+              <button type="button" class="hotspot-dot" style="left:60%; top:29%;" data-person="Father" data-say="This is my father.">Father</button>
+              <button type="button" class="hotspot-dot" style="left:70%; top:34%;" data-person="Mother" data-say="This is my mother.">Mother</button>
+              <button type="button" class="hotspot-dot" style="left:42%; top:65%;" data-person="Brother" data-say="He is my brother.">Brother</button>
+              <button type="button" class="hotspot-dot" style="left:55%; top:69%;" data-person="Sister" data-say="She is my sister.">Sister</button>
+              <button type="button" class="hotspot-dot" style="left:75%; top:49%;" data-person="Baby" data-say="This is my baby.">Baby</button>
+            </div>
+          </div>
+
+          <div class="surface-card clue-box">
+            <h2 style="font-size:1.3rem;">Who Can You See in This Picture?</h2>
+            <p style="margin:0; color:var(--ink-slate);">Klik nama anggota keluarga pada gambar untuk mendengarkan contoh kalimat perkenalan Kelas 3.</p>
+            <div class="clue-card is-revealed" id="hotspotReadout">
+              <div style="font-size:0.8rem; font-weight:700; color:var(--emerald);">KALIMAT CONTOH</div>
+              <div id="hotspotSentence" style="font-family:'Fredoka',sans-serif; font-size:1.35rem; font-weight:700; margin-top:4px;">Klik salah satu label pada foto keluarga!</div>
+            </div>
+            <div class="form-field" style="margin-top:8px;">
+              <label for="customFamilyUpload">Atau unggah foto keluarga guru/siswa sendiri (opsional):</label>
+              <input type="file" id="customFamilyUpload" accept="image/*" class="text-input" style="padding:8px;" />
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetFamilyPhotoBtn" style="align-self:flex-start;">Kembalikan Ilustrasi Bawaan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Option C: Brainstorming -->
+      <div class="sub-panel" id="open-brainstorm">
+        <div class="brainstorm-board">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h2 style="font-size:1.75rem; color:#FFFFFF;">FAMILY — Brainstorming Board</h2>
+              <p style="margin:4px 0 0; color:#CBD5E1;">Tanya siswa: "Kata bahasa Inggris apa saja tentang keluarga yang sudah kalian ketahui?"</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="seedBrainstormBtn">Tambahkan Contoh Cepat</button>
+          </div>
+
+          <form id="brainstormForm" style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+            <label for="brainstormInput" class="sr-only">Ketik kata keluarga</label>
+            <input type="text" id="brainstormInput" class="text-input" placeholder="Ketik jawaban siswa, misal: Mama, Father, Brother..." style="max-width:380px; background:#FFFFFF;" />
+            <button type="submit" class="btn btn-primary">Tempel di Papan</button>
+          </form>
+
+          <div class="brainstorm-chips" id="brainstormChips" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 2: VOCABULARY INTRODUCTION (10 MINUTES)
+         =================================================================== -->
+    <section class="stage-panel" id="panel-vocab" role="tabpanel">
+      <div class="teacher-strip">
+        <div class="teacher-strip-copy">
+          <span class="teacher-strip-label">Classroom Instruction — Vocabulary Introduction</span>
+          <span class="teacher-strip-quote">"Look at the flashcard! Listen carefully and repeat after me: This is my mother. Who is he? He is my father."</span>
+          <span class="teacher-strip-indo">Gunakan mode Suara Normal atau Suara Lambat agar seluruh siswa Kelas 3 dapat menirukan pelafalan dengan jelas.</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="speakText('Look at the flashcard! Listen carefully and repeat after me. This is my mother. Who is he? He is my father.')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Putar Suara Guru
+        </button>
+      </div>
+
+      <div class="stage-header">
+        <div>
+          <h1 class="stage-title">Interactive Family Flashcards &amp; Sentence Strips</h1>
+          <p class="stage-desc">Fokus Kelas 3 pada Immediate Family (Mother, Father, Brother, Sister, Baby, Me) serta pengenalan Grandfather &amp; Grandmother.</p>
+        </div>
+
+        <div class="vocab-toolbar" style="margin-bottom:0;">
+          <div class="segmented" role="group" aria-label="Filter kosakata">
+            <button type="button" class="seg-btn" aria-pressed="true" data-vocab-filter="core">Inti Kelas 3 (6)</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-vocab-filter="all">Semua Anggota (8)</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="toggleMeaningBtn" aria-pressed="false">Sembunyikan Arti</button>
+          <button type="button" class="btn btn-primary btn-sm" id="toggleSpotlightBtn" aria-pressed="false">Mode Layar Besar</button>
+        </div>
+      </div>
+
+      <div id="vocabGridWrap" class="flashcard-grid"></div>
+
+      <div id="vocabSpotlightWrap" style="display:none;">
+        <div class="spotlight-view">
+          <img id="spotImg" class="spotlight-img" src="./assets/father.jpg" alt="" />
+          <div>
+            <span id="spotBadge" class="role-badge" style="position:static; display:inline-block; margin-bottom:10px;">Immediate Family</span>
+            <div id="spotWord" class="spotlight-word">Father</div>
+            <div id="spotSyllable" style="font-size:1.1rem; font-weight:600; color:var(--cobalt); margin-bottom:6px;">FA-ther</div>
+            <div id="spotIndo" style="font-size:1.25rem; color:var(--ink-slate); margin-bottom:16px;">Ayah</div>
+
+            <div class="sentence-strip" style="font-size:1.15rem; padding:14px 16px; margin-bottom:18px;">
+              <div id="spotSentence">This is my father.</div>
+              <div id="spotQuestion" style="color:var(--cobalt); margin-top:4px;">Who is he? — He is my father.</div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+              <button type="button" class="btn btn-primary" id="spotSpeakNormal">Dengar (Normal)</button>
+              <button type="button" class="btn btn-secondary" id="spotSpeakSlow">Dengar (Lambat)</button>
+              <button type="button" class="btn btn-secondary" id="spotSpeakSentence">Ucapkan Kalimat</button>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border-soft); padding-top:14px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="spotPrevBtn">Sebelumnya</button>
+              <span class="tabular" id="spotCounter" style="font-weight:700; color:var(--ink-slate);">1 / 6</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="spotNextBtn">Berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 3: SING TO LEARN (10 MINUTES)
+         =================================================================== -->
+    <section class="stage-panel" id="panel-sing" role="tabpanel">
+      <div class="teacher-strip">
+        <div class="teacher-strip-copy">
+          <span class="teacher-strip-label">Classroom Instruction — Sing to Learn (3 Steps)</span>
+          <span class="teacher-strip-quote">"Show me your fingers! Let's sing Finger Family with gestures, then sing louder on your own!"</span>
+          <span class="teacher-strip-indo">Ikuti 3 langkah panduan: (1) Kenalkan kata pada jari, (2) Bernyanyi dengan gerakan, (3) Siswa bernyanyi mandiri.</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="speakText('Show me your fingers! Thumb is father, index finger is mother. Let us sing Finger Family with gestures!')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Putar Suara Guru
+        </button>
+      </div>
+
+      <div class="stage-header">
+        <div>
+          <h1 class="stage-title">Sing to Learn: Finger Family &amp; Family Songs</h1>
+          <p class="stage-desc">Lagu bukan sekadar hiburan, tetapi melatih pelafalan jelas, ritme, dan ingatan kosakata.</p>
+        </div>
+      </div>
+
+      <div class="sing-layout">
+        <div class="surface-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h2 style="font-size:1.35rem;">Panduan Interaktif 5 Jari (Offline Ready)</h2>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-primary btn-sm" id="playChantBtn">Putar Irama &amp; Pandu Jari</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="stopChantBtn" disabled>Berhenti</button>
+            </div>
+          </div>
+
+          <div class="finger-stage" id="fingerStage">
+            <button type="button" class="finger-btn" data-finger-idx="0" onclick="playFingerBeat(0)">
+              <img src="./assets/father.jpg" alt="Father" />
+              <span class="finger-label">Father</span>
+              <span class="finger-sub">Ibu jari (Thumb)</span>
+            </button>
+            <button type="button" class="finger-btn" data-finger-idx="1" onclick="playFingerBeat(1)">
+              <img src="./assets/mother.jpg" alt="Mother" />
+              <span class="finger-label">Mother</span>
+              <span class="finger-sub">Telunjuk (Index)</span>
+            </button>
+            <button type="button" class="finger-btn" data-finger-idx="2" onclick="playFingerBeat(2)">
+              <img src="./assets/brother.jpg" alt="Brother" />
+              <span class="finger-label">Brother</span>
+              <span class="finger-sub">Jari tengah (Middle)</span>
+            </button>
+            <button type="button" class="finger-btn" data-finger-idx="3" onclick="playFingerBeat(3)">
+              <img src="./assets/sister.jpg" alt="Sister" />
+              <span class="finger-label">Sister</span>
+              <span class="finger-sub">Jari manis (Ring)</span>
+            </button>
+            <button type="button" class="finger-btn" data-finger-idx="4" onclick="playFingerBeat(4)">
+              <img src="./assets/baby.jpg" alt="Baby" />
+              <span class="finger-label">Baby</span>
+              <span class="finger-sub">Kelingking (Pinky)</span>
+            </button>
+          </div>
+
+          <div class="clue-card is-revealed" id="singCueBox">
+            <div style="font-size:0.8rem; font-weight:700; color:var(--emerald);">AKTIVITAS BERNYANYI &amp; GERAKAN</div>
+            <div id="singCueText" style="font-family:'Fredoka',sans-serif; font-size:1.3rem; font-weight:700; margin-top:4px;">Klik salah satu jari atau tekan "Putar Irama &amp; Pandu Jari"</div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:16px;">
+            <div class="clue-card">
+              <div style="font-weight:700; color:var(--cobalt);">Step 1</div>
+              <div style="font-size:0.875rem;">Kenalkan 5 kata inti &amp; pasangkan pada tiap jari tangan.</div>
+            </div>
+            <div class="clue-card">
+              <div style="font-weight:700; color:var(--marigold);">Step 2</div>
+              <div style="font-size:0.875rem;">Bernyanyi sambil menggerakkan jari &amp; menunjuk flashcard.</div>
+            </div>
+            <div class="clue-card">
+              <div style="font-weight:700; color:var(--emerald);">Step 3</div>
+              <div style="font-size:0.875rem;">Ulangi tanpa suara pemandu agar siswa bernyanyi mandiri.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h2 style="font-size:1.25rem; margin-bottom:6px;">Tautan Video Lagu YouTube (Panduan)</h2>
+          <p style="margin:0 0 14px; font-size:0.875rem; color:var(--ink-slate);">Tautan resmi dari halaman 18 panduan LK 2.2 jika kelas terhubung ke internet.</p>
+
+          <div class="yt-card">
+            <div>
+              <div style="font-weight:700;">Family Song 1</div>
+              <div style="font-size:0.8rem; color:var(--ink-slate);">Lagu Finger Family</div>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://www.youtube.com/watch?v=LFXkGbqGkhg&list=RDLFXkGbqGkhg&start_radio=1" target="_blank" rel="noopener">Buka Video</a>
+          </div>
+
+          <div class="yt-card">
+            <div>
+              <div style="font-weight:700;">Family Song 2</div>
+              <div style="font-size:0.8rem; color:var(--ink-slate);">Family Members Song</div>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://www.youtube.com/watch?v=yDua9ms9_eg&list=RDyDua9ms9_eg&start_radio=1" target="_blank" rel="noopener">Buka Video</a>
+          </div>
+
+          <div class="yt-card">
+            <div>
+              <div style="font-weight:700;">Family Song Versi 1</div>
+              <div style="font-size:0.8rem; color:var(--ink-slate);">Alternatif lagu kosakata keluarga</div>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=G6k7dChBaJ8&list=RDG6k7dChBaJ8&start_radio=1" target="_blank" rel="noopener">Buka Video</a>
+          </div>
+
+          <div class="yt-card">
+            <div>
+              <div style="font-weight:700;">Family Song Versi 2</div>
+              <div style="font-size:0.8rem; color:var(--ink-slate);">Alternatif irama ceria</div>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=uLUcKFL248M&list=RDuLUcKFL248M&start_radio=1" target="_blank" rel="noopener">Buka Video</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 4: 4 INTERACTIVE VOCABULARY GAMES (15 MINUTES)
+         =================================================================== -->
+    <section class="stage-panel" id="panel-games" role="tabpanel">
+      <div class="teacher-strip">
+        <div class="teacher-strip-copy">
+          <span class="teacher-strip-label">Classroom Instruction — Vocabulary Games</span>
+          <span class="teacher-strip-quote">"Let's play together! Match the picture, guess who I am, build our family tree, and play Simon Says!"</span>
+          <span class="teacher-strip-indo">Keempat permainan dari panduan dapat dimainkan langsung di papan kelas / layar proyektor.</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="speakText('Let us play together! Match the picture to the English word. Ready, set, go!')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Putar Suara Guru
+        </button>
+      </div>
+
+      <div class="stage-header">
+        <div>
+          <h1 class="stage-title">Interactive Vocabulary Games</h1>
+          <p class="stage-desc">Pilih salah satu dari 4 permainan interaktif untuk melatih kecepatan mengingat dan memahami hubungan keluarga.</p>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Pilih permainan">
+          <button type="button" class="seg-btn" aria-pressed="true" data-game-tab="match">1. Match the Family!</button>
+          <button type="button" class="seg-btn" aria-pressed="false" data-game-tab="whoami">2. Who Am I?</button>
+          <button type="button" class="seg-btn" aria-pressed="false" data-game-tab="tree">3. Build a Family Tree!</button>
+          <button type="button" class="seg-btn" aria-pressed="false" data-game-tab="simon">4. Family Simon Says!</button>
+        </div>
+      </div>
+
+      <!-- Game 1: Match the Family -->
+      <div class="sub-panel is-active surface-card" id="game-match">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 style="font-size:1.35rem;">Match the Family!</h2>
+            <p style="margin:2px 0 0; color:var(--ink-slate); font-size:0.9rem;">Klik satu <strong>Gambar</strong> di kiri, lalu klik <strong>Kata Bahasa Inggris</strong> yang cocok di kanan.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="tabular" id="matchScoreLabel" style="font-weight:700; padding:6px 12px; border-radius:999px; background:var(--paper-ivory); border:1px solid var(--border-soft);">Cocok: 0 / 6</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="matchModeToggle">Mode: 6 Inti</button>
+            <button type="button" class="btn btn-primary btn-sm" id="matchResetBtn">Acak Ulang</button>
+          </div>
+        </div>
+
+        <div class="match-board">
+          <div class="match-column" id="matchPicsCol"></div>
+          <div class="match-column" id="matchWordsCol"></div>
+        </div>
+        <div id="matchFeedback"></div>
+      </div>
+
+      <!-- Game 2: Who Am I? -->
+      <div class="sub-panel surface-card" id="game-whoami">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:1.35rem;">Who Am I? (Tebak Aku Siapa)</h2>
+            <p style="margin:2px 0 0; color:var(--ink-slate); font-size:0.9rem;">Satu siswa maju membaca petunjuk, teman sekelas menebak anggota keluarga!</p>
+          </div>
+          <span class="tabular" id="whoCounter" style="font-weight:700; color:var(--ink-slate);">Ronde 1 / 6</span>
+        </div>
+
+        <div class="opening-grid">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="clue-card">
+              <div style="font-size:0.8rem; font-weight:700; color:var(--cobalt);">PETUNJUK 1</div>
+              <div id="whoClue1" style="font-size:1.25rem; font-weight:700; margin-top:4px;">She is my mother's mother.</div>
+            </div>
+            <div class="clue-card">
+              <div style="font-size:0.8rem; font-weight:700; color:var(--cobalt);">PETUNJUK 2 (BANTUAN)</div>
+              <div id="whoClue2" style="font-size:1.05rem; font-weight:500; margin-top:4px; color:var(--ink-slate);">Dia adalah nenek saya yang penyayang.</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" id="whoSpeakBtn">Bacakan Petunjuk</button>
+              <button type="button" class="btn btn-primary" id="whoRevealBtn">Tunjukkan Jawaban</button>
+              <button type="button" class="btn btn-secondary" id="whoNextBtn">Soal Berikutnya</button>
+            </div>
+          </div>
+
+          <div class="clue-card" id="whoAnswerBox" style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:240px; text-align:center;">
+            <div id="whoAnswerContent" style="font-family:'Fredoka',sans-serif; font-size:1.35rem; color:var(--ink-slate);">Siap menebak? Klik "Tunjukkan Jawaban" setelah kelas menjawab!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 3: Build a Family Tree! -->
+      <div class="sub-panel surface-card" id="game-tree">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 style="font-size:1.35rem;">Build a Family Tree!</h2>
+            <p style="margin:2px 0 0; color:var(--ink-slate); font-size:0.9rem;">Pilih kartu anggota keluarga di sebelah kiri, lalu klik kotak yang sesuai pada bagan pohon keluarga.</p>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span class="tabular" id="treeScoreLabel" style="font-weight:700; padding:6px 12px; border-radius:999px; background:var(--paper-ivory); border:1px solid var(--border-soft);">Terpasang: 0 / 8</span>
+            <button type="button" class="btn btn-primary btn-sm" id="treeResetBtn">Ulangi Pohon</button>
+          </div>
+        </div>
+
+        <div class="tree-workspace">
+          <div>
+            <div style="font-size:0.85rem; font-weight:700; color:var(--ink-slate); margin-bottom:8px;">PILIH KARTU ANGGOTA KELUARGA:</div>
+            <div class="tree-tray" id="treeTray"></div>
+          </div>
+
+          <div class="tree-diagram">
+            <svg width="100%" height="100%" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; inset:0; z-index:1; pointer-events:none;">
+              <line x1="220" y1="68" x2="380" y2="68" stroke="#65A30D" stroke-width="3" stroke-dasharray="6 4"/>
+              <line x1="300" y1="68" x2="300" y2="145" stroke="#65A30D" stroke-width="3"/>
+              <line x1="220" y1="198" x2="380" y2="198" stroke="#65A30D" stroke-width="3"/>
+              <line x1="300" y1="198" x2="300" y2="275" stroke="#65A30D" stroke-width="3"/>
+              <line x1="90" y1="275" x2="510" y2="275" stroke="#65A30D" stroke-width="3"/>
+              <line x1="90" y1="275" x2="90" y2="305" stroke="#65A30D" stroke-width="3"/>
+              <line x1="230" y1="275" x2="230" y2="305" stroke="#65A30D" stroke-width="3"/>
+              <line x1="370" y1="275" x2="370" y2="305" stroke="#65A30D" stroke-width="3"/>
+              <line x1="510" y1="275" x2="510" y2="305" stroke="#65A30D" stroke-width="3"/>
+            </svg>
+
+            <div class="tree-gen" id="treeRow1"></div>
+            <div class="tree-gen" id="treeRow2"></div>
+            <div class="tree-gen" id="treeRow3"></div>
+          </div>
+        </div>
+        <div id="treeFeedback"></div>
+      </div>
+
+      <!-- Game 4: Family Simon Says! -->
+      <div class="sub-panel surface-card" id="game-simon">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:1.35rem;">Family Simon Says!</h2>
+            <p style="margin:2px 0 0; color:var(--ink-slate); font-size:0.9rem;">Siswa hanya bergerak jika ada kalimat <strong>"Simon says..."</strong>!</p>
+          </div>
+          <span class="tabular" id="simonRoundBadge" style="font-weight:700; color:var(--ink-slate);">Instruksi ke-1</span>
+        </div>
+
+        <div class="clue-card" style="padding:28px; text-align:center;">
+          <div id="simonRuleTag" style="display:inline-block; padding:4px 14px; border-radius:999px; font-weight:700; font-size:0.85rem; background:var(--emerald-soft); color:var(--emerald); margin-bottom:10px;">LAKUKAN GERAKAN (ADA "SIMON SAYS")</div>
+          <div id="simonPromptText" style="font-family:'Fredoka',sans-serif; font-size:2rem; font-weight:700; color:var(--ink-navy); margin-bottom:8px;">Simon says: Point to your mother!</div>
+          <div id="simonPromptIndo" style="color:var(--ink-slate); font-size:1rem; margin-bottom:20px;">Tunjuk kartu atau gambar Ibu!</div>
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="simonSpeakBtn">Bacakan Instruksi</button>
+            <button type="button" class="btn btn-primary" id="simonNextBtn">Acak Instruksi Berikutnya</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 5: SPEAKING PRACTICE (15 MINUTES)
+         =================================================================== -->
+    <section class="stage-panel" id="panel-speaking" role="tabpanel">
+      <div class="teacher-strip">
+        <div class="teacher-strip-copy">
+          <span class="teacher-strip-label">Classroom Instruction — Practice Speaking Together</span>
+          <span class="teacher-strip-quote">"Stand up and ask three friends: 'Do you have a brother?' — 'Yes, I do.' or 'No, I don't.' Who is he? He is my father!"</span>
+          <span class="teacher-strip-indo">Gunakan kartu dialog di bawah untuk melatih pengucapan sebelum siswa berkeliling mengisi LKPD Find Someone Who Knows!</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="speakText('Stand up and ask your friends! Do you have a brother? Yes, I do. Who is he? He is my father.')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Putar Suara Guru
+        </button>
+      </div>
+
+      <div class="stage-header">
+        <div>
+          <h1 class="stage-title">Speaking Practice: Find Someone Who Knows!</h1>
+          <p class="stage-desc">Latihan dialog berpasangan tingkat Kelas 3 dan rekap survei kelas secara langsung.</p>
+        </div>
+      </div>
+
+      <div class="speaking-grid">
+        <div class="surface-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <h2 style="font-size:1.3rem;">Kartu Latihan Dialog Kelas 3</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="nextDialogueBtn">Ganti Tokoh</button>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:14px; padding:12px; background:var(--paper-ivory); border:1px solid var(--border-soft); border-radius:var(--radius-md); margin-bottom:14px;">
+            <img id="dlgAvatar" src="./assets/brother.jpg" alt="Kartu latihan" style="width:74px; height:74px; border-radius:12px; object-fit:cover;" />
+            <div>
+              <div style="font-size:0.8rem; font-weight:700; color:var(--cobalt);">KARTU PERAGA</div>
+              <div id="dlgTitle" style="font-family:'Fredoka',sans-serif; font-size:1.35rem; font-weight:700;">Brother</div>
+              <div id="dlgNote" style="font-size:0.875rem; color:var(--ink-slate);">Gunakan "he" untuk laki-laki dan "she" untuk perempuan.</div>
+            </div>
+          </div>
+
+          <div class="dialogue-bubble is-a">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--cobalt);">STUDENT A (BERTANYA)</div>
+              <div id="dlgQ1" style="font-weight:700; font-size:1.05rem;">Who is he?</div>
+            </div>
+            <button type="button" class="icon-btn" id="dlgSpeakQ1">Dengar</button>
+          </div>
+
+          <div class="dialogue-bubble is-b">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--emerald);">STUDENT B (MENJAWAB)</div>
+              <div id="dlgA1" style="font-weight:700; font-size:1.05rem;">He is my brother. This is my brother.</div>
+            </div>
+            <button type="button" class="icon-btn" id="dlgSpeakA1">Dengar</button>
+          </div>
+
+          <div class="dialogue-bubble is-a">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--cobalt);">STUDENT A (WAWANCARA)</div>
+              <div id="dlgQ2" style="font-weight:700; font-size:1.05rem;">Do you have a brother?</div>
+            </div>
+            <button type="button" class="icon-btn" id="dlgSpeakQ2">Dengar</button>
+          </div>
+
+          <div class="dialogue-bubble is-b">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--emerald);">STUDENT B (MENJAWAB)</div>
+              <div id="dlgA2" style="font-weight:700; font-size:1.05rem;">Yes, I do. / No, I don't.</div>
+            </div>
+            <button type="button" class="icon-btn" id="dlgSpeakA2">Dengar</button>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+            <h2 style="font-size:1.3rem;">Rekap Kelas: Find Someone Who Knows!</h2>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetSurveyBtn">Reset Data</button>
+          </div>
+          <p style="margin:0 0 14px; font-size:0.875rem; color:var(--ink-slate);">Setelah wawancara berpasangan, guru dapat menanyakan hasil wawancara siswa dan menghitung jumlah kelas bersama-sama!</p>
+
+          <div id="surveyContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 6: CREATIVE PRODUCTION — MINI POSTER STUDIO (15 MINUTES)
+         =================================================================== -->
+    <section class="stage-panel" id="panel-poster" role="tabpanel">
+      <div class="teacher-strip">
+        <div class="teacher-strip-copy">
+          <span class="teacher-strip-label">Classroom Instruction — My Family Mini Poster</span>
+          <span class="teacher-strip-quote">"Step 1: Choose or draw your family. Step 2: Label in English. Step 3: Write three simple sentences. Step 4: Present!"</span>
+          <span class="teacher-strip-indo">Gunakan studio ini untuk mencontohkan Mini Poster di proyektor atau mencetak contoh karya siswa.</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="speakText('Now let us make a My Family Mini Poster! Draw your family, write English labels, and write three simple sentences.')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Putar Suara Guru
+        </button>
+      </div>
+
+      <div class="stage-header">
+        <div>
+          <h1 class="stage-title">My Family Mini Poster Studio</h1>
+          <p class="stage-desc">Susun poster contoh Kelas 3 lengkap dengan label bahasa Inggris dan 3–4 kalimat perkenalan sederhana.</p>
+        </div>
+      </div>
+
+      <div class="poster-studio">
+        <div class="surface-card poster-controls">
+          <h2 style="font-size:1.25rem; margin-bottom:12px;">Atur Isi Poster</h2>
+
+          <div class="form-field">
+            <label for="posterStudentName">Nama Siswa (Pembuat Poster)</label>
+            <input type="text" id="posterStudentName" class="text-input" value="Rafi (Grade 3)" />
+          </div>
+
+          <div class="form-field">
+            <label>Pilih Anggota Keluarga yang Ditampilkan:</label>
+            <div id="posterCheckboxes" style="display:grid; grid-template-columns: repeat(2, 1fr); gap:8px;"></div>
+          </div>
+
+          <div class="form-field">
+            <label for="posterFatherName">Nama Ayah (Opsional untuk kalimat contoh)</label>
+            <input type="text" id="posterFatherName" class="text-input" value="Budi" />
+          </div>
+
+          <div class="form-field">
+            <label for="posterExtraSentence">Kalimat Tambahan / Penutup</label>
+            <input type="text" id="posterExtraSentence" class="text-input" value="I love my family." />
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="btn btn-primary" id="speakPosterBtn">Bacakan Poster (English)</button>
+            <button type="button" class="btn btn-secondary" onclick="window.print()">Cetak Mini Poster</button>
+          </div>
+        </div>
+
+        <div class="poster-sheet" id="posterSheetPreview">
+          <div class="poster-header">MY FAMILY</div>
+          <div style="text-align:center; font-size:0.875rem; color:var(--ink-slate); font-weight:600;" id="posterByLine">By Rafi (Grade 3)</div>
+          <div class="poster-members" id="posterMembersPreview"></div>
+          <div class="poster-lines" id="posterLinesPreview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 7: QUICK CHECK QUIZ & EXIT TICKET (10 MINUTES)
+         =================================================================== -->
+    <section class="stage-panel" id="panel-quiz" role="tabpanel">
+      <div class="teacher-strip">
+        <div class="teacher-strip-copy">
+          <span class="teacher-strip-label">Classroom Instruction — Presentation &amp; Quick Check</span>
+          <span class="teacher-strip-quote">"It's Quick Quiz time! Look at the picture, listen carefully, and say three family words before we go!"</span>
+          <span class="teacher-strip-indo">Jalankan 10 soal kuis cepat ala Wordwall/Kahoot, lihat hasil Bintang 1–4 sesuai rubrik, lalu lengkapi Exit Ticket.</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="speakText('It is Quick Quiz time! Look at the picture and choose the correct answer. Good luck!')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Putar Suara Guru
+        </button>
+      </div>
+
+      <div class="stage-header">
+        <div>
+          <h1 class="stage-title">Quick Check Quiz &amp; Exit Ticket</h1>
+          <p class="stage-desc">Evaluasi seru akhir sesi untuk mengukur pemahaman kosakata dan kalimat sederhana Kelas 3.</p>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="surface-card" id="quizCard">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+            <span class="tabular" id="quizProgress" style="font-weight:700; color:var(--cobalt);">Soal 1 / 10</span>
+            <span class="tabular" id="quizScoreBadge" style="font-weight:700; padding:4px 12px; border-radius:999px; background:var(--marigold-soft); color:var(--marigold);">Skor: 0</span>
+          </div>
+
+          <div id="quizBody">
+            <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+              <img id="quizImg" src="./assets/father.jpg" alt="" style="width:110px; height:110px; border-radius:var(--radius-md); object-fit:cover; border:1px solid var(--border-soft); display:none;" />
+              <div style="flex:1; min-width:220px;">
+                <h2 id="quizQuestionText" style="font-size:1.35rem; line-height:1.3;">Siapakah bahasa Inggris dari "Ayah"?</h2>
+                <button type="button" class="btn btn-secondary btn-sm" id="quizSpeakBtn" style="margin-top:10px;">Bacakan Soal</button>
+              </div>
+            </div>
+
+            <div class="quiz-options" id="quizOptions"></div>
+            <div id="quizFeedbackArea"></div>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h2 style="font-size:1.25rem; margin-bottom:6px;">Exit Ticket (Sebelum Pulang)</h2>
+          <p style="margin:0; font-size:0.875rem; color:var(--ink-slate);">Pilih <strong>3 anggota keluarga</strong> yang berhasil kamu ingat hari ini dan ucapkan dengan lantang!</p>
+
+          <div class="exit-grid" id="exitGrid"></div>
+
+          <div id="exitStatus" class="feedback-banner is-info" style="margin-top:14px;">
+            <span class="tabular" id="exitCountText">Terpilih: 0 / 3 kata keluarga</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="exitResetBtn">Ulangi</button>
+          </div>
+
+          <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-soft);">
+            <div style="font-weight:700; font-size:0.9rem; margin-bottom:8px;">Refleksi Kelas: Bagaimana perasaan belajar hari ini?</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="recordMood('Sangat Senang & Paham!')">Senang &amp; Paham</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="recordMood('Seru, masih ingin latihan lagi!')">Ingin Latihan Lagi</button>
+            </div>
+            <div id="moodResult" style="margin-top:8px; font-size:0.875rem; font-weight:600; color:var(--emerald);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA MODEL (Synchronized 1:1 with Grade 3 RPM & LK 2.2 Guide)
+    // =========================================================================
+    const FAMILY_DATA = [
+      {
+        id: "father",
+        word: "Father",
+        syllable: "FA-ther",
+        indo: "Ayah",
+        core: true,
+        pronoun: "He",
+        img: "./assets/father.jpg",
+        sentence: "This is my father.",
+        question: "Who is he?",
+        answer: "He is my father.",
+        clue1: "He is a man. He takes care of our family.",
+        clue2: "Dia adalah orang tua laki-laki kita (Ayah)."
+      },
+      {
+        id: "mother",
+        word: "Mother",
+        syllable: "MO-ther",
+        indo: "Ibu",
+        core: true,
+        pronoun: "She",
+        img: "./assets/mother.jpg",
+        sentence: "This is my mother.",
+        question: "Who is she?",
+        answer: "She is my mother.",
+        clue1: "She is a woman. She loves and cares for me.",
+        clue2: "Dia adalah orang tua perempuan kita (Ibu)."
+      },
+      {
+        id: "brother",
+        word: "Brother",
+        syllable: "BRO-ther",
+        indo: "Saudara Laki-laki",
+        core: true,
+        pronoun: "He",
+        img: "./assets/brother.jpg",
+        sentence: "This is my brother.",
+        question: "Who is he?",
+        answer: "He is my brother.",
+        clue1: "He is a boy. We have the same mother and father.",
+        clue2: "Dia adalah kakak atau adik laki-laki saya."
+      },
+      {
+        id: "sister",
+        word: "Sister",
+        syllable: "SIS-ter",
+        indo: "Saudara Perempuan",
+        core: true,
+        pronoun: "She",
+        img: "./assets/sister.jpg",
+        sentence: "This is my sister.",
+        question: "Who is she?",
+        answer: "She is my sister.",
+        clue1: "She is a girl. We play together at home.",
+        clue2: "Dia adalah kakak atau adik perempuan saya."
+      },
+      {
+        id: "baby",
+        word: "Baby",
+        syllable: "BA-by",
+        indo: "Adik Bayi",
+        core: true,
+        pronoun: "He / She",
+        img: "./assets/baby.jpg",
+        sentence: "This is my baby brother.",
+        question: "Who is the little child?",
+        answer: "This is my baby.",
+        clue1: "The youngest and smallest person in the family.",
+        clue2: "Anggota keluarga yang paling kecil dan suka tersenyum."
+      },
+      {
+        id: "me",
+        word: "Me",
+        syllable: "Me (I)",
+        indo: "Saya Sendiri",
+        core: true,
+        pronoun: "I",
+        img: "./assets/family_portrait.jpg",
+        sentence: "This is me! I love my family.",
+        question: "Who are you?",
+        answer: "This is me!",
+        clue1: "You point to yourself in the family photo.",
+        clue2: "Ini adalah diri saya sendiri!"
+      },
+      {
+        id: "grandfather",
+        word: "Grandfather",
+        syllable: "GRAND-fa-ther",
+        indo: "Kakek",
+        core: false,
+        pronoun: "He",
+        img: "./assets/grandfather.jpg",
+        sentence: "This is my grandfather.",
+        question: "Who is he?",
+        answer: "He is my grandfather.",
+        clue1: "He is a man. He is my father's father.",
+        clue2: "Beliau adalah ayah dari ayah atau ibu kita (Kakek)."
+      },
+      {
+        id: "grandmother",
+        word: "Grandmother",
+        syllable: "GRAND-mo-ther",
+        indo: "Nenek",
+        core: false,
+        pronoun: "She",
+        img: "./assets/grandmother.jpg",
+        sentence: "This is my grandmother.",
+        question: "Who is she?",
+        answer: "She is my grandmother.",
+        clue1: "She is a woman. She is my mother's mother.",
+        clue2: "Beliau adalah ibu dari ayah atau ibu kita (Nenek)."
+      }
+    ];
+
+    const GUESS_OPENING_ITEMS = [
+      { id: "grandfather", clue1: "He is a man.", clue2: "He is your father's father.", answer: "Grandfather (Kakek)", img: "./assets/grandfather.jpg" },
+      { id: "mother", clue1: "She is a woman.", clue2: "She takes care of you at home.", answer: "Mother (Ibu)", img: "./assets/mother.jpg" },
+      { id: "father", clue1: "He is a man.", clue2: "He is your mother's husband and your dad.", answer: "Father (Ayah)", img: "./assets/father.jpg" },
+      { id: "baby", clue1: "Look! Very small hands and feet.", clue2: "The youngest member of the family.", answer: "Baby (Adik Bayi)", img: "./assets/baby.jpg" }
+    ];
+
+    const SIMON_PROMPTS = [
+      { simon: true, text: "Simon says: Point to your mother!", indo: "Tunjuk gambar atau kartu Mother!" },
+      { simon: true, text: "Simon says: Wave hello to your father!", indo: "Lambaikan tangan ke gambar Father!" },
+      { simon: false, text: "Point to your brother!", indo: "Jangan bergerak! Tidak ada kata 'Simon says'!" },
+      { simon: true, text: "Simon says: Act like a happy baby!", indo: "Tiru gaya bayi yang ceria!" },
+      { simon: true, text: "Simon says: Show two fingers for brother and sister!", indo: "Acungkan 2 jari untuk brother dan sister!" },
+      { simon: false, text: "Clap for your grandmother!", indo: "Jangan tepuk tangan! Tidak ada kata 'Simon says'!" },
+      { simon: true, text: "Simon says: Hug yourself and say 'I love my family!'", indo: "Peluk dirimu dan ucapkan 'I love my family!'" }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { q: "Siapakah bahasa Inggris dari 'Ayah'?", speak: "What is Ayah in English?", img: "./assets/family_portrait.jpg", opts: ["Mother", "Father", "Brother", "Sister"], ans: 1 },
+      { q: "Perhatikan gambar ini. Kalimat perkenalan Kelas 3 yang tepat adalah...", speak: "Look at the picture. Which sentence is correct?", img: "./assets/mother.jpg", opts: ["This is my mother.", "This is my father.", "He is my brother.", "It is a book."], ans: 0 },
+      { q: "Pertanyaan yang tepat untuk menanyakan gambar seorang anak laki-laki adalah...", speak: "Which question asks about a boy?", img: "./assets/brother.jpg", opts: ["What color is it?", "Who is he?", "How old are you?", "Where is the pen?"], ans: 1 },
+      { q: "Who is she? (Perhatikan gambar!)", speak: "Who is she?", img: "./assets/sister.jpg", opts: ["He is my father.", "She is my baby.", "She is my sister.", "He is my brother."], ans: 2 },
+      { q: "'He is my father's father.' Siapakah dia?", speak: "He is my father's father. Who is he?", img: "./assets/family_portrait.jpg", opts: ["Baby", "Brother", "Grandmother", "Grandfather"], ans: 3 },
+      { q: "'She is my mother's mother.' Siapakah dia?", speak: "She is my mother's mother. Who is she?", img: "./assets/family_portrait.jpg", opts: ["Grandmother", "Sister", "Mother", "Father"], ans: 0 },
+      { q: "Pada lagu Finger Family, jari telunjuk (index finger) melambangkan siapa?", speak: "In Finger Family, who is the index finger?", img: "./assets/family_portrait.jpg", opts: ["Brother", "Mother", "Baby", "Grandfather"], ans: 1 },
+      { q: "Jika teman bertanya 'Do you have a brother?' dan kamu punya 1 saudara laki-laki, jawabannya...", speak: "Do you have a brother?", img: "./assets/brother.jpg", opts: ["Yes, I do.", "No, I don't.", "My name is Budi.", "Good morning."], ans: 0 },
+      { q: "Manakah anggota keluarga yang paling kecil pada gambar ini?", speak: "Who is the youngest in the family?", img: "./assets/baby.jpg", opts: ["Grandfather", "Father", "Baby", "Sister"], ans: 2 },
+      { q: "Kalimat penutup yang manis pada My Family Mini Poster adalah...", speak: "What is the best closing sentence for My Family Mini Poster?", img: "./assets/family_portrait.jpg", opts: ["I love my family.", "I close my book.", "Sit down, please.", "Open the door."], ans: 0 }
+    ];
+
+    // =========================================================================
+    // AUDIO ENGINE (Web Speech API + Web Audio Chime Synthesizer)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.16, type = "sine", delay = 0) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + duration);
+    }
+
+    function playSuccessChime() {
+      playTone(523.25, 0.12, "triangle", 0);
+      playTone(659.25, 0.12, "triangle", 0.09);
+      playTone(783.99, 0.22, "triangle", 0.18);
+    }
+
+    function playErrorTone() {
+      playTone(260, 0.14, "sine", 0);
+      playTone(210, 0.18, "sine", 0.12);
+    }
+
+    function speakText(text, rate = 0.92) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang && v.lang.startsWith("en-")) || null;
+      if (enVoice) utter.voice = enVoice;
+      utter.lang = "en-US";
+      utter.rate = rate;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+    }
+
+    document.getElementById("soundToggleBtn").addEventListener("click", function () {
+      soundEnabled = !soundEnabled;
+      this.setAttribute("aria-pressed", String(soundEnabled));
+      this.querySelector("span").textContent = soundEnabled ? "Suara: On" : "Suara: Off";
+    });
+
+    // =========================================================================
+    // TOP NAVIGATION & STAGE TIMER
+    // =========================================================================
+    const STAGE_DURATIONS_80 = { opening: 300, vocab: 600, sing: 600, games: 900, speaking: 900, poster: 900, quiz: 600 };
+    const STAGE_DURATIONS_20 = { opening: 120, vocab: 180, sing: 180, games: 240, speaking: 180, poster: 120, quiz: 180 };
+
+    let currentStage = "opening";
+    let isMicroteachingMode = false;
+    let timerSeconds = STAGE_DURATIONS_80.opening;
+    let timerRunning = false;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function renderTimer() {
+      const el = document.getElementById("timerReadout");
+      const pill = document.getElementById("timerPill");
+      el.textContent = formatTime(timerSeconds);
+      pill.classList.toggle("is-warning", timerSeconds <= 30);
+    }
+
+    function stopTimer() {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById("timerToggleBtn").textContent = "Mulai";
+      document.getElementById("timerToggleBtn").classList.remove("is-active");
+    }
+
+    function resetStageTimer() {
+      stopTimer();
+      timerSeconds = isMicroteachingMode ? STAGE_DURATIONS_20[currentStage] : STAGE_DURATIONS_80[currentStage];
+      renderTimer();
+    }
+
+    document.getElementById("timerToggleBtn").addEventListener("click", function () {
+      if (timerRunning) {
+        stopTimer();
+      } else {
+        if (timerSeconds <= 0) resetStageTimer();
+        timerRunning = true;
+        this.textContent = "Jeda";
+        this.classList.add("is-active");
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            renderTimer();
+          } else {
+            stopTimer();
+            playSuccessChime();
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById("timerResetBtn").addEventListener("click", resetStageTimer);
+
+    document.getElementById("modePacingBtn").addEventListener("click", function () {
+      isMicroteachingMode = !isMicroteachingMode;
+      this.setAttribute("aria-pressed", String(isMicroteachingMode));
+      this.classList.toggle("is-active", isMicroteachingMode);
+      document.getElementById("modePacingLabel").textContent = isMicroteachingMode ? "Mode: 20m Micro" : "Mode: 80 Menit";
+      document.querySelectorAll(".stage-time").forEach(span => {
+        span.textContent = isMicroteachingMode ? span.dataset.time20 : span.dataset.time80;
+      });
+      resetStageTimer();
+    });
+
+    document.querySelectorAll(".stage-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.stage;
+        currentStage = target;
+        document.querySelectorAll(".stage-tab").forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+        document.querySelectorAll(".stage-panel").forEach(p => p.classList.toggle("is-active", p.id === "panel-" + target));
+        resetStageTimer();
+        if (target !== "sing") stopFingerChant();
+      });
+    });
+
+    // =========================================================================
+    // STAGE 1: OPENING
+    // =========================================================================
+    document.querySelectorAll("[data-opening-opt]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const opt = btn.dataset.openingOpt;
+        document.querySelectorAll("[data-opening-opt]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        ["guess", "photo", "brainstorm"].forEach(k => {
+          document.getElementById("open-" + k).classList.toggle("is-active", k === opt);
+        });
+      });
+    });
+
+    let guessIdx = 0;
+    let guessRevealed = false;
+
+    function renderGuessOpening() {
+      const item = GUESS_OPENING_ITEMS[guessIdx];
+      guessRevealed = false;
+      document.getElementById("openGuessCounter").textContent = `Kartu ${guessIdx + 1} / ${GUESS_OPENING_ITEMS.length}`;
+      document.getElementById("openGuessImg").src = item.img;
+      document.getElementById("openClue1").textContent = item.clue1;
+      document.getElementById("openClue2").textContent = item.clue2;
+      document.getElementById("openGuessAnswer").textContent = "??? (Klik Buka Gambar)";
+      document.getElementById("openAnswerCard").classList.remove("is-revealed");
+      document.getElementById("openCurtain").classList.remove("is-revealed");
+    }
+
+    document.getElementById("openRevealBtn").addEventListener("click", () => {
+      const item = GUESS_OPENING_ITEMS[guessIdx];
+      guessRevealed = true;
+      document.getElementById("openCurtain").classList.add("is-revealed");
+      document.getElementById("openGuessAnswer").textContent = item.answer;
+      document.getElementById("openAnswerCard").classList.add("is-revealed");
+      playSuccessChime();
+      speakText(item.answer.split(" ")[0]);
+    });
+
+    document.getElementById("openSpeakClueBtn").addEventListener("click", () => {
+      const item = GUESS_OPENING_ITEMS[guessIdx];
+      speakText(item.clue1 + " " + item.clue2 + " Who is this?");
+    });
+
+    document.getElementById("openNextGuessBtn").addEventListener("click", () => {
+      guessIdx = (guessIdx + 1) % GUESS_OPENING_ITEMS.length;
+      renderGuessOpening();
+    });
+
+    // Option B: Hotspots & Photo upload
+    document.querySelectorAll(".hotspot-dot").forEach(dot => {
+      dot.addEventListener("click", () => {
+        document.querySelectorAll(".hotspot-dot").forEach(d => d.classList.remove("is-active"));
+        dot.classList.add("is-active");
+        const msg = dot.dataset.person + ' — "' + dot.dataset.say + '"';
+        document.getElementById("hotspotSentence").textContent = msg;
+        speakText(dot.dataset.say);
+      });
+    });
+
+    document.getElementById("customFamilyUpload").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById("showFamilyImg").src = ev.target.result;
+        document.querySelectorAll(".hotspot-dot").forEach(d => (d.style.display = "none"));
+        document.getElementById("hotspotSentence").textContent = "Foto keluarga sendiri berhasil dimuat! Tanya siswa: Who can you see?";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("resetFamilyPhotoBtn").addEventListener("click", () => {
+      document.getElementById("showFamilyImg").src = "./assets/family_portrait.jpg";
+      document.querySelectorAll(".hotspot-dot").forEach(d => (d.style.display = "inline-flex"));
+      document.getElementById("hotspotSentence").textContent = "Klik salah satu label pada foto keluarga!";
+    });
+
+    // Option C: Brainstorming
+    let brainstormWords = ["Family", "Mother", "Father"];
+    function renderBrainstorm() {
+      const wrap = document.getElementById("brainstormChips");
+      wrap.innerHTML = "";
+      brainstormWords.forEach((w, idx) => {
+        const chip = document.createElement("span");
+        chip.className = "chalk-chip";
+        chip.innerHTML = `<span>${w}</span><button type="button" aria-label="Hapus ${w}">×</button>`;
+        chip.querySelector("button").addEventListener("click", () => {
+          brainstormWords.splice(idx, 1);
+          renderBrainstorm();
+        });
+        wrap.appendChild(chip);
+      });
+    }
+    document.getElementById("brainstormForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("brainstormInput");
+      const val = inp.value.trim();
+      if (val) {
+        brainstormWords.push(val);
+        inp.value = "";
+        renderBrainstorm();
+        speakText(val);
+      }
+    });
+    document.getElementById("seedBrainstormBtn").addEventListener("click", () => {
+      ["Brother", "Sister", "Baby", "Grandfather", "Grandmother"].forEach(w => {
+        if (!brainstormWords.includes(w)) brainstormWords.push(w);
+      });
+      renderBrainstorm();
+    });
+    renderBrainstorm();
+
+    // =========================================================================
+    // STAGE 2: VOCABULARY FLASHCARDS
+    // =========================================================================
+    let vocabFilter = "core";
+    let hideMeaning = false;
+    let spotlightMode = false;
+    let spotIdx = 0;
+
+    function getFilteredVocab() {
+      return vocabFilter === "core" ? FAMILY_DATA.filter(x => x.core) : FAMILY_DATA;
+    }
+
+    function renderVocab() {
+      const list = getFilteredVocab();
+      const grid = document.getElementById("vocabGridWrap");
+      grid.innerHTML = "";
+
+      list.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "flashcard";
+        card.innerHTML = `
+          <div class="flashcard-media">
+            <img src="${item.img}" alt="${item.word}" />
+            <span class="role-badge ${item.core ? "" : "is-extra"}">${item.core ? "Inti Kelas 3" : "Pohon Keluarga"}</span>
+          </div>
+          <div class="flashcard-body">
+            <div class="flashcard-word">${item.word}</div>
+            <div class="flashcard-syllable">${item.syllable}</div>
+            <div class="flashcard-indo ${hideMeaning ? "is-hidden" : ""}">${item.indo}</div>
+            <div class="sentence-strip">${item.sentence}</div>
+            <div class="flashcard-actions">
+              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="speakText('${item.word}. ${item.sentence}', 0.92)">Normal</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="speakText('${item.word}. ${item.sentence}', 0.64)">Lambat</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Update Spotlight view
+      if (spotIdx >= list.length) spotIdx = 0;
+      const cur = list[spotIdx];
+      document.getElementById("spotImg").src = cur.img;
+      document.getElementById("spotImg").alt = cur.word;
+      document.getElementById("spotBadge").textContent = cur.core ? "Immediate Family (Inti Kelas 3)" : "Pengenalan Silsilah Keluarga";
+      document.getElementById("spotBadge").className = "role-badge " + (cur.core ? "" : "is-extra");
+      document.getElementById("spotWord").textContent = cur.word;
+      document.getElementById("spotSyllable").textContent = cur.syllable;
+      document.getElementById("spotIndo").textContent = hideMeaning ? "(Arti disembunyikan)" : cur.indo;
+      document.getElementById("spotSentence").textContent = cur.sentence;
+      document.getElementById("spotQuestion").textContent = `${cur.question} — ${cur.answer}`;
+      document.getElementById("spotCounter").textContent = `${spotIdx + 1} / ${list.length}`;
+    }
+
+    document.querySelectorAll("[data-vocab-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        vocabFilter = btn.dataset.vocabFilter;
+        spotIdx = 0;
+        document.querySelectorAll("[data-vocab-filter]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        renderVocab();
+      });
+    });
+
+    document.getElementById("toggleMeaningBtn").addEventListener("click", function () {
+      hideMeaning = !hideMeaning;
+      this.setAttribute("aria-pressed", String(hideMeaning));
+      this.textContent = hideMeaning ? "Tampilkan Arti" : "Sembunyikan Arti";
+      renderVocab();
+    });
+
+    document.getElementById("toggleSpotlightBtn").addEventListener("click", function () {
+      spotlightMode = !spotlightMode;
+      this.setAttribute("aria-pressed", String(spotlightMode));
+      this.classList.toggle("btn-emerald", spotlightMode);
+      this.classList.toggle("btn-primary", !spotlightMode);
+      this.textContent = spotlightMode ? "Tampilan Grid Kartu" : "Mode Layar Besar";
+      document.getElementById("vocabGridWrap").style.display = spotlightMode ? "none" : "grid";
+      document.getElementById("vocabSpotlightWrap").style.display = spotlightMode ? "block" : "none";
+    });
+
+    document.getElementById("spotSpeakNormal").addEventListener("click", () => speakText(getFilteredVocab()[spotIdx].word, 0.92));
+    document.getElementById("spotSpeakSlow").addEventListener("click", () => speakText(getFilteredVocab()[spotIdx].word, 0.62));
+    document.getElementById("spotSpeakSentence").addEventListener("click", () => {
+      const c = getFilteredVocab()[spotIdx];
+      speakText(`${c.question} ${c.answer}`, 0.9);
+    });
+    document.getElementById("spotPrevBtn").addEventListener("click", () => {
+      const len = getFilteredVocab().length;
+      spotIdx = (spotIdx - 1 + len) % len;
+      renderVocab();
+    });
+    document.getElementById("spotNextBtn").addEventListener("click", () => {
+      const len = getFilteredVocab().length;
+      spotIdx = (spotIdx + 1) % len;
+      renderVocab();
+    });
+    renderVocab();
+
+    // =========================================================================
+    // STAGE 3: SING TO LEARN (5-FINGER MELODY GUIDE)
+    // =========================================================================
+    const FINGER_CUES = [
+      { word: "Father", say: "Father! Thumb finger up!", freq: 261.63 },
+      { word: "Mother", say: "Mother! Index finger up!", freq: 293.66 },
+      { word: "Brother", say: "Brother! Middle finger up!", freq: 329.63 },
+      { word: "Sister", say: "Sister! Ring finger up!", freq: 392.00 },
+      { word: "Baby", say: "Baby! Pinky finger up!", freq: 440.00 }
+    ];
+    let chantTimer = null;
+
+    function playFingerBeat(idx) {
+      const item = FINGER_CUES[idx];
+      document.querySelectorAll(".finger-btn").forEach((b, i) => b.classList.toggle("is-singing", i === idx));
+      document.getElementById("singCueText").textContent = item.say;
+      playTone(item.freq, 0.22, "triangle", 0);
+      playTone(item.freq * 1.25, 0.22, "triangle", 0.14);
+      speakText(item.word, 0.9);
+    }
+
+    function stopFingerChant() {
+      clearInterval(chantTimer);
+      chantTimer = null;
+      document.querySelectorAll(".finger-btn").forEach(b => b.classList.remove("is-singing"));
+      document.getElementById("playChantBtn").disabled = false;
+      document.getElementById("stopChantBtn").disabled = true;
+    }
+
+    document.getElementById("playChantBtn").addEventListener("click", () => {
+      stopFingerChant();
+      let idx = 0;
+      document.getElementById("playChantBtn").disabled = true;
+      document.getElementById("stopChantBtn").disabled = false;
+      playFingerBeat(0);
+      chantTimer = setInterval(() => {
+        idx++;
+        if (idx >= FINGER_CUES.length) {
+          stopFingerChant();
+          document.getElementById("singCueText").textContent = "Hebat! Sekarang nyanyikan bersama tanpa bantuan audio!";
+          playSuccessChime();
+        } else {
+          playFingerBeat(idx);
+        }
+      }, 2400);
+    });
+    document.getElementById("stopChantBtn").addEventListener("click", stopFingerChant);
+
+    // =========================================================================
+    // STAGE 4: 4 INTERACTIVE GAMES
+    // =========================================================================
+    document.querySelectorAll("[data-game-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const g = btn.dataset.gameTab;
+        document.querySelectorAll("[data-game-tab]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        ["match", "whoami", "tree", "simon"].forEach(k => {
+          document.getElementById("game-" + k).classList.toggle("is-active", k === g);
+        });
+      });
+    });
+
+    // Game 1: Match the Family
+    let matchIncludeExtra = false;
+    let matchSelectedPic = null;
+    let matchSelectedWord = null;
+    let matchedIds = new Set();
+
+    function shuffleArr(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initMatchGame() {
+      const pool = matchIncludeExtra ? FAMILY_DATA : FAMILY_DATA.filter(x => x.core);
+      const pics = shuffleArr(pool);
+      const words = shuffleArr(pool);
+      matchSelectedPic = null;
+      matchSelectedWord = null;
+      matchedIds = new Set();
+      document.getElementById("matchFeedback").innerHTML = "";
+      document.getElementById("matchScoreLabel").textContent = `Cocok: 0 / ${pool.length}`;
+
+      const picsCol = document.getElementById("matchPicsCol");
+      const wordsCol = document.getElementById("matchWordsCol");
+      picsCol.innerHTML = "";
+      wordsCol.innerHTML = "";
+
+      pics.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "match-tile";
+        btn.dataset.id = item.id;
+        btn.innerHTML = `<img src="${item.img}" alt="Family member picture" /><span style="font-size:0.8rem; color:var(--ink-slate);">Pilih Gambar</span>`;
+        btn.addEventListener("click", () => {
+          if (matchedIds.has(item.id)) return;
+          matchSelectedPic = item.id;
+          picsCol.querySelectorAll(".match-tile").forEach(el => el.classList.toggle("is-selected", el === btn));
+          checkMatchPair(pool.length);
+        });
+        picsCol.appendChild(btn);
+      });
+
+      words.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "match-tile";
+        btn.dataset.id = item.id;
+        btn.textContent = item.word;
+        btn.addEventListener("click", () => {
+          if (matchedIds.has(item.id)) return;
+          matchSelectedWord = item.id;
+          wordsCol.querySelectorAll(".match-tile").forEach(el => el.classList.toggle("is-selected", el === btn));
+          speakText(item.word);
+          checkMatchPair(pool.length);
+        });
+        wordsCol.appendChild(btn);
+      });
+    }
+
+    function checkMatchPair(total) {
+      if (!matchSelectedPic || !matchSelectedWord) return;
+      const picEl = document.querySelector(`#matchPicsCol .match-tile[data-id="${matchSelectedPic}"]`);
+      const wordEl = document.querySelector(`#matchWordsCol .match-tile[data-id="${matchSelectedWord}"]`);
+      const fb = document.getElementById("matchFeedback");
+
+      if (matchSelectedPic === matchSelectedWord) {
+        matchedIds.add(matchSelectedPic);
+        picEl.classList.remove("is-selected");
+        wordEl.classList.remove("is-selected");
+        picEl.classList.add("is-matched");
+        wordEl.classList.add("is-matched");
+        picEl.querySelector("span").textContent = FAMILY_DATA.find(x => x.id === matchSelectedPic).word;
+        playSuccessChime();
+        document.getElementById("matchScoreLabel").textContent = `Cocok: ${matchedIds.size} / ${total}`;
+        if (matchedIds.size === total) {
+          fb.innerHTML = `<div class="feedback-banner is-success"><span>Sempurna! Semua pasangan gambar dan kosakata keluarga berhasil dicocokkan!</span></div>`;
+        } else {
+          fb.innerHTML = "";
+        }
+      } else {
+        playErrorTone();
+        picEl.classList.add("is-wrong");
+        wordEl.classList.add("is-wrong");
+        fb.innerHTML = `<div class="feedback-banner is-warn"><span>Belum cocok! Coba perhatikan gambar dan baca kembali katanya.</span></div>`;
+        setTimeout(() => {
+          picEl.classList.remove("is-wrong", "is-selected");
+          wordEl.classList.remove("is-wrong", "is-selected");
+        }, 550);
+      }
+      matchSelectedPic = null;
+      matchSelectedWord = null;
+    }
+
+    document.getElementById("matchModeToggle").addEventListener("click", function () {
+      matchIncludeExtra = !matchIncludeExtra;
+      this.textContent = matchIncludeExtra ? "Mode: 8 Semua" : "Mode: 6 Inti";
+      initMatchGame();
+    });
+    document.getElementById("matchResetBtn").addEventListener("click", initMatchGame);
+    initMatchGame();
+
+    // Game 2: Who Am I?
+    const WHO_POOL = FAMILY_DATA.filter(x => x.id !== "me");
+    let whoIdx = 0;
+    function renderWhoAmI() {
+      const item = WHO_POOL[whoIdx];
+      document.getElementById("whoCounter").textContent = `Ronde ${whoIdx + 1} / ${WHO_POOL.length}`;
+      document.getElementById("whoClue1").textContent = item.clue1;
+      document.getElementById("whoClue2").textContent = item.clue2;
+      document.getElementById("whoAnswerBox").classList.remove("is-revealed");
+      document.getElementById("whoAnswerContent").innerHTML = `Siap menebak? Klik <strong>Tunjukkan Jawaban</strong> setelah kelas menjawab!`;
+    }
+    document.getElementById("whoSpeakBtn").addEventListener("click", () => {
+      speakText(WHO_POOL[whoIdx].clue1 + " Who am I?");
+    });
+    document.getElementById("whoRevealBtn").addEventListener("click", () => {
+      const item = WHO_POOL[whoIdx];
+      document.getElementById("whoAnswerBox").classList.add("is-revealed");
+      document.getElementById("whoAnswerContent").innerHTML = `
+        <img src="${item.img}" alt="${item.word}" style="width:116px; height:116px; border-radius:14px; object-fit:cover; margin-bottom:10px;" />
+        <div style="font-size:1.6rem; font-weight:700; color:var(--emerald);">${item.word} (${item.indo})</div>
+        <div style="font-size:0.95rem; font-weight:600; color:var(--ink-navy); margin-top:4px;">"${item.answer}"</div>
+      `;
+      playSuccessChime();
+      speakText(item.answer);
+    });
+    document.getElementById("whoNextBtn").addEventListener("click", () => {
+      whoIdx = (whoIdx + 1) % WHO_POOL.length;
+      renderWhoAmI();
+    });
+    renderWhoAmI();
+
+    // Game 3: Build a Family Tree!
+    const TREE_SLOTS = [
+      { row: 1, id: "grandfather", label: "Kakek" },
+      { row: 1, id: "grandmother", label: "Nenek" },
+      { row: 2, id: "father", label: "Ayah" },
+      { row: 2, id: "mother", label: "Ibu" },
+      { row: 3, id: "brother", label: "Saudara Lk" },
+      { row: 3, id: "me", label: "Saya (Me)" },
+      { row: 3, id: "sister", label: "Saudara Pr" },
+      { row: 3, id: "baby", label: "Bayi" }
+    ];
+    let selectedTreeToken = null;
+    let placedTreeIds = new Set();
+
+    function initTreeGame() {
+      selectedTreeToken = null;
+      placedTreeIds = new Set();
+      document.getElementById("treeScoreLabel").textContent = "Terpasang: 0 / 8";
+      document.getElementById("treeFeedback").innerHTML = "";
+
+      const tray = document.getElementById("treeTray");
+      tray.innerHTML = "";
+      shuffleArr(FAMILY_DATA).forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tray-token";
+        btn.dataset.id = item.id;
+        btn.innerHTML = `<img src="${item.img}" alt="${item.word}" /><span>${item.word}</span>`;
+        btn.addEventListener("click", () => {
+          if (placedTreeIds.has(item.id)) return;
+          selectedTreeToken = item.id;
+          tray.querySelectorAll(".tray-token").forEach(t => t.classList.toggle("is-selected", t === btn));
+          speakText(item.word);
+        });
+        tray.appendChild(btn);
+      });
+
+      [1, 2, 3].forEach(r => (document.getElementById("treeRow" + r).innerHTML = ""));
+      TREE_SLOTS.forEach(slot => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "tree-slot";
+        el.dataset.slotId = slot.id;
+        el.innerHTML = `<span style="font-size:0.85rem; font-weight:700; color:var(--ink-navy);">Posisi ${slot.label}</span><span class="tree-slot-hint">Klik untuk isi</span>`;
+        el.addEventListener("click", () => handleTreeSlotClick(slot, el));
+        document.getElementById("treeRow" + slot.row).appendChild(el);
+      });
+    }
+
+    function handleTreeSlotClick(slot, el) {
+      const fb = document.getElementById("treeFeedback");
+      if (placedTreeIds.has(slot.id)) return;
+      if (!selectedTreeToken) {
+        fb.innerHTML = `<div class="feedback-banner is-info"><span>Pilih dulu salah satu kartu anggota keluarga di sebelah kiri!</span></div>`;
+        return;
+      }
+      if (selectedTreeToken === slot.id) {
+        const item = FAMILY_DATA.find(x => x.id === slot.id);
+        placedTreeIds.add(slot.id);
+        el.classList.add("is-filled");
+        el.innerHTML = `<img src="${item.img}" alt="${item.word}" /><strong style="font-family:'Fredoka',sans-serif; color:var(--emerald);">${item.word}</strong>`;
+        const tokenBtn = document.querySelector(`#treeTray .tray-token[data-id="${slot.id}"]`);
+        tokenBtn.classList.remove("is-selected");
+        tokenBtn.classList.add("is-used");
+        selectedTreeToken = null;
+        playSuccessChime();
+        document.getElementById("treeScoreLabel").textContent = `Terpasang: ${placedTreeIds.size} / 8`;
+        if (placedTreeIds.size === 8) {
+          fb.innerHTML = `<div class="feedback-banner is-success"><span>Luar biasa! Pohon keluarga sudah lengkap dan tepat!</span></div>`;
+        } else {
+          fb.innerHTML = `<div class="feedback-banner is-success"><span>Tepat! ${item.word} (${item.indo}) berhasil dipasang di pohon keluarga.</span></div>`;
+        }
+      } else {
+        playErrorTone();
+        fb.innerHTML = `<div class="feedback-banner is-warn"><span>Belum tepat posisinya! Perhatikan petunjuk generasi (${slot.label}).</span></div>`;
+      }
+    }
+
+    document.getElementById("treeResetBtn").addEventListener("click", initTreeGame);
+    initTreeGame();
+
+    // Game 4: Family Simon Says
+    let simonIdx = 0;
+    function renderSimon() {
+      const p = SIMON_PROMPTS[simonIdx];
+      document.getElementById("simonRoundBadge").textContent = `Instruksi ke-${simonIdx + 1}`;
+      const tag = document.getElementById("simonRuleTag");
+      tag.textContent = p.simon ? 'LAKUKAN GERAKAN (ADA "SIMON SAYS")' : 'JANGAN BERGERAK! (TANPA "SIMON SAYS")';
+      tag.style.background = p.simon ? "var(--emerald-soft)" : "var(--coral-soft)";
+      tag.style.color = p.simon ? "var(--emerald)" : "var(--coral)";
+      document.getElementById("simonPromptText").textContent = p.text;
+      document.getElementById("simonPromptIndo").textContent = p.indo;
+    }
+    document.getElementById("simonSpeakBtn").addEventListener("click", () => speakText(SIMON_PROMPTS[simonIdx].text, 0.9));
+    document.getElementById("simonNextBtn").addEventListener("click", () => {
+      simonIdx = (simonIdx + 1) % SIMON_PROMPTS.length;
+      renderSimon();
+      speakText(SIMON_PROMPTS[simonIdx].text, 0.9);
+    });
+    renderSimon();
+
+    // =========================================================================
+    // STAGE 5: SPEAKING PRACTICE
+    // =========================================================================
+    const DIALOGUE_CARDS = [
+      { id: "brother", title: "Brother", img: "./assets/brother.jpg", q1: "Who is he?", a1: "He is my brother. This is my brother.", q2: "Do you have a brother?", a2: "Yes, I do. / No, I don't.", note: "Gunakan 'he' untuk anggota keluarga laki-laki." },
+      { id: "sister", title: "Sister", img: "./assets/sister.jpg", q1: "Who is she?", a1: "She is my sister. This is my sister.", q2: "Do you have a sister?", a2: "Yes, I do. / No, I don't.", note: "Gunakan 'she' untuk anggota keluarga perempuan." },
+      { id: "father", title: "Father", img: "./assets/father.jpg", q1: "Who is he?", a1: "He is my father. This is my father.", q2: "What is your father's name?", a2: "His name is Budi. (Pengayaan)", note: "Fokus Kelas 3 cukup pada 'This is my father.'." },
+      { id: "mother", title: "Mother", img: "./assets/mother.jpg", q1: "Who is she?", a1: "She is my mother. This is my mother.", q2: "Do you love your mother?", a2: "Yes, I do! I love my family.", note: "Latih intonasi ramah dan senyum saat berbicara." }
+    ];
+    let dlgIdx = 0;
+
+    function renderDialogueCard() {
+      const c = DIALOGUE_CARDS[dlgIdx];
+      document.getElementById("dlgAvatar").src = c.img;
+      document.getElementById("dlgTitle").textContent = c.title;
+      document.getElementById("dlgNote").textContent = c.note;
+      document.getElementById("dlgQ1").textContent = c.q1;
+      document.getElementById("dlgA1").textContent = c.a1;
+      document.getElementById("dlgQ2").textContent = c.q2;
+      document.getElementById("dlgA2").textContent = c.a2;
+    }
+
+    document.getElementById("nextDialogueBtn").addEventListener("click", () => {
+      dlgIdx = (dlgIdx + 1) % DIALOGUE_CARDS.length;
+      renderDialogueCard();
+    });
+    document.getElementById("dlgSpeakQ1").addEventListener("click", () => speakText(DIALOGUE_CARDS[dlgIdx].q1));
+    document.getElementById("dlgSpeakA1").addEventListener("click", () => speakText(DIALOGUE_CARDS[dlgIdx].a1));
+    document.getElementById("dlgSpeakQ2").addEventListener("click", () => speakText(DIALOGUE_CARDS[dlgIdx].q2));
+    document.getElementById("dlgSpeakA2").addEventListener("click", () => speakText(DIALOGUE_CARDS[dlgIdx].a2));
+    renderDialogueCard();
+
+    // Survey Tally
+    const SURVEY_ROWS = [
+      { key: "brother", label: "Siswa yang menjawab 'Yes, I have a brother'", count: 0 },
+      { key: "sister", label: "Siswa yang menjawab 'Yes, I have a sister'", count: 0 },
+      { key: "baby", label: "Siswa yang punya adik bayi (Baby)", count: 0 },
+      { key: "grandparents", label: "Siswa yang tinggal dekat kakek/nenek", count: 0 }
+    ];
+    function renderSurvey() {
+      const wrap = document.getElementById("surveyContainer");
+      wrap.innerHTML = "";
+      SURVEY_ROWS.forEach(row => {
+        const div = document.createElement("div");
+        div.className = "survey-row";
+        div.innerHTML = `
+          <div style="font-size:0.9rem; font-weight:600; flex:1;">${row.label}</div>
+          <div class="counter-group">
+            <button type="button" class="icon-btn" aria-label="Kurangi ${row.label}">-</button>
+            <span class="counter-val tabular">${row.count}</span>
+            <button type="button" class="icon-btn" aria-label="Tambah ${row.label}">+</button>
+          </div>
+        `;
+        const [minusBtn, plusBtn] = div.querySelectorAll("button");
+        minusBtn.addEventListener("click", () => { if (row.count > 0) { row.count--; renderSurvey(); } });
+        plusBtn.addEventListener("click", () => { row.count++; renderSurvey(); playTone(587.33, 0.08); });
+        wrap.appendChild(div);
+      });
+    }
+    document.getElementById("resetSurveyBtn").addEventListener("click", () => {
+      SURVEY_ROWS.forEach(r => (r.count = 0));
+      renderSurvey();
+    });
+    renderSurvey();
+
+    // =========================================================================
+    // STAGE 6: MY FAMILY MINI POSTER STUDIO
+    // =========================================================================
+    const posterSelected = new Set(["father", "mother", "brother", "me"]);
+
+    function initPosterControls() {
+      const wrap = document.getElementById("posterCheckboxes");
+      wrap.innerHTML = "";
+      FAMILY_DATA.forEach(item => {
+        const lbl = document.createElement("label");
+        lbl.style.cssText = "display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--border-soft); border-radius:10px; background:var(--paper-ivory); font-size:0.875rem; font-weight:600; cursor:pointer;";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = posterSelected.has(item.id);
+        cb.addEventListener("change", () => {
+          if (cb.checked) posterSelected.add(item.id);
+          else if (posterSelected.size > 1) posterSelected.delete(item.id);
+          else cb.checked = true;
+          renderPosterPreview();
+        });
+        lbl.appendChild(cb);
+        lbl.appendChild(document.createTextNode(item.word));
+        wrap.appendChild(lbl);
+      });
+    }
+
+    function getPosterSentences() {
+      const fatherName = document.getElementById("posterFatherName").value.trim() || "Budi";
+      const extra = document.getElementById("posterExtraSentence").value.trim() || "I love my family.";
+      const lines = [];
+      if (posterSelected.has("father")) lines.push(`This is my father. His name is ${fatherName}.`);
+      if (posterSelected.has("mother")) lines.push("This is my mother.");
+      if (posterSelected.has("brother") && posterSelected.has("sister")) lines.push("I have one brother and one sister.");
+      else if (posterSelected.has("brother")) lines.push("I have one brother.");
+      else if (posterSelected.has("sister")) lines.push("I have one sister.");
+      else if (posterSelected.has("baby")) lines.push("This is my baby.");
+      if (lines.length === 0) lines.push("This is my family.");
+      lines.push(extra);
+      return lines;
+    }
+
+    function renderPosterPreview() {
+      const studentName = document.getElementById("posterStudentName").value.trim() || "Grade 3 Student";
+      document.getElementById("posterByLine").textContent = "By " + studentName;
+
+      const memWrap = document.getElementById("posterMembersPreview");
+      memWrap.innerHTML = "";
+      FAMILY_DATA.filter(x => posterSelected.has(x.id)).forEach(item => {
+        const div = document.createElement("div");
+        div.className = "poster-member";
+        div.innerHTML = `<img src="${item.img}" alt="${item.word}" /><span class="poster-member-role">${item.word}</span><span class="poster-member-name">${item.indo}</span>`;
+        memWrap.appendChild(div);
+      });
+
+      const linesWrap = document.getElementById("posterLinesPreview");
+      linesWrap.innerHTML = "";
+      getPosterSentences().forEach(ln => {
+        const p = document.createElement("div");
+        p.textContent = ln;
+        linesWrap.appendChild(p);
+      });
+    }
+
+    ["posterStudentName", "posterFatherName", "posterExtraSentence"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderPosterPreview);
+    });
+
+    document.getElementById("speakPosterBtn").addEventListener("click", () => {
+      speakText("Hello, this is my family. " + getPosterSentences().join(" "), 0.88);
+    });
+
+    initPosterControls();
+    renderPosterPreview();
+
+    // =========================================================================
+    // STAGE 7: QUICK CHECK QUIZ & EXIT TICKET
+    // =========================================================================
+    let qIdx = 0;
+    let qScore = 0;
+    let qAnswered = false;
+
+    function renderQuiz() {
+      const body = document.getElementById("quizBody");
+      if (qIdx >= QUIZ_QUESTIONS.length) {
+        const stars = qScore >= 8 ? 4 : qScore >= 6 ? 3 : qScore >= 4 ? 2 : 1;
+        const starLabel = stars === 4 ? "4 Stars — Excellent!" : stars === 3 ? "3 Stars — Good!" : stars === 2 ? "2 Stars — Developing" : "1 Star — Beginning";
+        let starsSvg = "";
+        for (let i = 0; i < 4; i++) {
+          const fill = i < stars ? "currentColor" : "none";
+          starsSvg += `<svg width="28" height="28" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+        }
+        document.getElementById("quizProgress").textContent = "Selesai!";
+        body.innerHTML = `
+          <div style="text-align:center; padding:18px 8px;">
+            <div class="star-row" style="margin-bottom:10px;">${starsSvg}</div>
+            <h2 style="font-size:1.75rem; margin-bottom:6px;">${starLabel}</h2>
+            <p style="font-size:1.1rem; font-weight:600; color:var(--ink-slate);">Skor Akhir Kelas: <span class="tabular">${qScore} / ${QUIZ_QUESTIONS.length}</span></p>
+            <button type="button" class="btn btn-primary" onclick="restartQuiz()" style="margin-top:10px;">Mainkan Kuis Lagi</button>
+          </div>
+        `;
+        playSuccessChime();
+        return;
+      }
+
+      const item = QUIZ_QUESTIONS[qIdx];
+      qAnswered = false;
+      document.getElementById("quizProgress").textContent = `Soal ${qIdx + 1} / ${QUIZ_QUESTIONS.length}`;
+      document.getElementById("quizScoreBadge").textContent = `Skor: ${qScore}`;
+
+      body.innerHTML = `
+        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+          <img id="quizImg" src="${item.img}" alt="Ilustrasi soal" style="width:110px; height:110px; border-radius:var(--radius-md); object-fit:cover; border:1px solid var(--border-soft);" />
+          <div style="flex:1; min-width:220px;">
+            <h2 id="quizQuestionText" style="font-size:1.35rem; line-height:1.3;">${item.q}</h2>
+            <button type="button" class="btn btn-secondary btn-sm" id="quizSpeakBtn" style="margin-top:10px;">Bacakan Soal</button>
+          </div>
+        </div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div id="quizFeedbackArea"></div>
+      `;
+
+      document.getElementById("quizSpeakBtn").addEventListener("click", () => speakText(item.speak));
+      const optsWrap = document.getElementById("quizOptions");
+      const letters = ["A", "B", "C", "D"];
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt";
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => handleQuizAnswer(idx, btn));
+        optsWrap.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(choiceIdx, clickedBtn) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const item = QUIZ_QUESTIONS[qIdx];
+      const allBtns = document.querySelectorAll("#quizOptions .quiz-opt");
+      const fb = document.getElementById("quizFeedbackArea");
+
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("is-correct");
+      });
+
+      if (choiceIdx === item.ans) {
+        qScore++;
+        document.getElementById("quizScoreBadge").textContent = `Skor: ${qScore}`;
+        playSuccessChime();
+        fb.innerHTML = `<div class="feedback-banner is-success"><span>Benar! Hebat sekali!</span><button type="button" class="btn btn-emerald btn-sm" onclick="nextQuizQuestion()">Soal Berikutnya</button></div>`;
+      } else {
+        clickedBtn.classList.add("is-wrong");
+        playErrorTone();
+        fb.innerHTML = `<div class="feedback-banner is-warn"><span>Belum tepat. Jawaban benar: ${item.opts[item.ans]}</span><button type="button" class="btn btn-primary btn-sm" onclick="nextQuizQuestion()">Soal Berikutnya</button></div>`;
+      }
+    }
+
+    function nextQuizQuestion() {
+      qIdx++;
+      renderQuiz();
+    }
+
+    function restartQuiz() {
+      qIdx = 0;
+      qScore = 0;
+      renderQuiz();
+    }
+    renderQuiz();
+
+    // Exit Ticket
+    const exitPicked = new Set();
+    function renderExitTicket() {
+      const grid = document.getElementById("exitGrid");
+      grid.innerHTML = "";
+      FAMILY_DATA.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "exit-chip" + (exitPicked.has(item.id) ? " is-picked" : "");
+        btn.innerHTML = `<img src="${item.img}" alt="${item.word}" /><span>${item.word}</span>`;
+        btn.addEventListener("click", () => {
+          if (exitPicked.has(item.id)) {
+            exitPicked.delete(item.id);
+          } else if (exitPicked.size < 3) {
+            exitPicked.add(item.id);
+            speakText(item.word);
+            if (exitPicked.size === 3) playSuccessChime();
+          }
+          renderExitTicket();
+        });
+        grid.appendChild(btn);
+      });
+      const status = document.getElementById("exitStatus");
+      status.className = "feedback-banner " + (exitPicked.size === 3 ? "is-success" : "is-info");
+      document.getElementById("exitCountText").textContent = exitPicked.size === 3
+        ? "Exit Ticket Lengkap (3/3)! Siap pulang dengan ceria!"
+        : `Terpilih: ${exitPicked.size} / 3 kata keluarga`;
+    }
+
+    document.getElementById("exitResetBtn").addEventListener("click", () => {
+      exitPicked.clear();
+      renderExitTicket();
+    });
+    renderExitTicket();
+
+    function recordMood(msg) {
+      document.getElementById("moodResult").textContent = "Catatan refleksi kelas: " + msg;
+      playSuccessChime();
+    }
+
+    // Keyboard arrow support in Vocab Spotlight
+    document.addEventListener("keydown", (e) => {
+      if (currentStage === "vocab" && spotlightMode) {
+        if (e.key === "ArrowRight") document.getElementById("spotNextBtn").click();
+        if (e.key === "ArrowLeft") document.getElementById("spotPrevBtn").click();
+      }
+    });
+
+    // Optional URL hash deep-linking (#stage=vocab&game=tree)
+    (function applyHashRoute() {
+      const h = (window.location.hash || "").replace(/^#/, "");
+      if (!h) return;
+      const params = new URLSearchParams(h);
+      const st = params.get("stage");
+      const gm = params.get("game");
+      if (st) {
+        const tab = document.querySelector(`.stage-tab[data-stage="${st}"]`);
+        if (tab) tab.click();
+      }
+      if (gm) {
+        const gbtn = document.querySelector(`[data-game-tab="${gm}"]`);
+        if (gbtn) gbtn.click();
+      }
+    })();
+  </script>
+</body>
+</html>
