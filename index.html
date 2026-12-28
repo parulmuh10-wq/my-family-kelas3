@@ -543,6 +543,14 @@
       box-shadow: 0 2px 0 var(--card-lip);
     }
 
+    .btn-speak-mini.is-speaking,
+    .btn-listen-play.is-speaking {
+      background-color: var(--c-gold-fill) !important;
+      color: #451A03 !important;
+      border-color: var(--c-gold) !important;
+      box-shadow: 0 2px 0 var(--c-gold-lip) !important;
+    }
+
     .is-nine .btn-speak-mini {
       width: 26px;
       height: 26px;
@@ -1954,7 +1962,7 @@
         <section id="view-listen" class="view-panel hidden">
           <div class="listen-bar">
             <div class="listen-left">
-              <button type="button" onclick="playListenTarget(false)" class="btn-tactile btn-listen-play">
+              <button type="button" onclick="playListenTarget(false, this)" class="btn-tactile btn-listen-play">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" />
                   <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
@@ -2294,82 +2302,226 @@
     }
 
     // =========================================================================
-    // 2. AUDIO: WEB SPEECH API & WEB AUDIO API
+    // 2. AUDIO: PRE-GENERATED MP3 VOICE + WEB SPEECH FALLBACK + WEB AUDIO SFX
     // =========================================================================
     let audioCtx = null;
+    let masterGain = null;
     let speechRate = 0.9;
+    let activeAudio = null;
+    let activeSpeakBtn = null;
 
-    function getAudioCtx() {
+    const AUDIO_MAP = {};
+    [...CORE_FAMILY, ...EXTRA_FAMILY].forEach(item => {
+      AUDIO_MAP[item.en.toLowerCase()] = `./assets/audio/${item.id}.mp3`;
+      AUDIO_MAP[`${item.s1} ${item.s2}`.toLowerCase()] = `./assets/audio/${item.id}_sent.mp3`;
+      AUDIO_MAP[item.s1.toLowerCase()] = `./assets/audio/${item.id}_sent.mp3`;
+    });
+
+    const audioCache = {};
+    function getAudioClip(url) {
+      if (!audioCache[url]) {
+        const a = new Audio(url);
+        a.preload = 'auto';
+        audioCache[url] = a;
+      }
+      return audioCache[url];
+    }
+
+    function preloadCoreAudio() {
+      CORE_FAMILY.forEach(item => {
+        getAudioClip(`./assets/audio/${item.id}.mp3`);
+      });
+    }
+
+    function ensureAudioCtx() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
+        if (!AC) return null;
+        audioCtx = new AC();
+        const comp = audioCtx.createDynamicsCompressor();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 1.0;
+        masterGain.connect(comp);
+        comp.connect(audioCtx.destination);
       }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       return audioCtx;
     }
 
-    function speakEn(text, customRate = null) {
+    function unlockAudio() {
+      const ctx = ensureAudioCtx();
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().then(() => {
+          try {
+            const buf = ctx.createBuffer(1, 1, 22050);
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            src.connect(ctx.destination);
+            src.start(0);
+          } catch (e) {}
+        }).catch(() => {});
+      }
+    }
+
+    ['pointerdown', 'mousedown', 'touchstart', 'keydown'].forEach(evt => {
+      document.addEventListener(evt, unlockAudio, { capture: true, passive: true });
+    });
+
+    function withAudioCtx(fn) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      if (ctx.state === 'running') {
+        fn(ctx, masterGain || ctx.destination);
+      } else {
+        ctx.resume().then(() => {
+          fn(ctx, masterGain || ctx.destination);
+        }).catch(() => {});
+      }
+    }
+
+    function clearSpeakingIndicator() {
+      if (activeSpeakBtn) {
+        activeSpeakBtn.classList.remove('is-speaking');
+        activeSpeakBtn = null;
+      }
+    }
+
+    function stopSpeech() {
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (e) {}
+        activeAudio = null;
+      }
+      clearSpeakingIndicator();
+      if ('speechSynthesis' in window) {
+        try {
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
+      }
+    }
+
+    function speakWithSynthesis(text, rate) {
       if (!('speechSynthesis' in window)) return;
       try {
-        window.speechSynthesis.cancel();
+        window.speechSynthesis.resume();
         const u = new SpeechSynthesisUtterance(text);
         const voices = window.speechSynthesis.getVoices();
         const enVoice = voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang && v.lang.startsWith('en-')) || null;
         if (enVoice) u.voice = enVoice;
         u.lang = 'en-US';
-        u.rate = customRate !== null ? customRate : speechRate;
+        u.rate = rate;
         u.pitch = 1.05;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+        u.onend = clearSpeakingIndicator;
+        u.onerror = clearSpeakingIndicator;
+        setTimeout(() => {
+          try { window.speechSynthesis.speak(u); } catch (e) { clearSpeakingIndicator(); }
+        }, 35);
+      } catch (e) {
+        clearSpeakingIndicator();
+      }
+    }
+
+    function speakEn(text, customRate = null, triggerEl = null) {
+      unlockAudio();
+      stopSpeech();
+
+      const targetRate = customRate !== null ? customRate : speechRate;
+      const isSlow = targetRate < 0.78;
+      const key = String(text || '').trim().toLowerCase();
+      const audioUrl = AUDIO_MAP[key];
+
+      if (triggerEl && triggerEl.classList) {
+        activeSpeakBtn = triggerEl;
+        activeSpeakBtn.classList.add('is-speaking');
+      }
+
+      if (audioUrl) {
+        try {
+          const clip = getAudioClip(audioUrl);
+          clip.currentTime = 0;
+          clip.volume = 1.0;
+          clip.playbackRate = isSlow ? 0.68 : 1.0;
+          if ('preservesPitch' in clip) clip.preservesPitch = true;
+          if ('webkitPreservesPitch' in clip) clip.webkitPreservesPitch = true;
+
+          clip.onended = () => {
+            if (activeAudio === clip) activeAudio = null;
+            clearSpeakingIndicator();
+          };
+          clip.onerror = () => {
+            if (activeAudio === clip) activeAudio = null;
+            speakWithSynthesis(text, targetRate);
+          };
+
+          activeAudio = clip;
+          const playPromise = clip.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              if (activeAudio === clip) activeAudio = null;
+              speakWithSynthesis(text, targetRate);
+            });
+          }
+          return;
+        } catch (e) {}
+      }
+
+      speakWithSynthesis(text, targetRate);
     }
 
     if ('speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
+      if ('onvoiceschanged' in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
     }
 
     function playSfx(type) {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      if (type === 'correct') {
-        [523.25, 659.25, 783.99].forEach((f, i) => {
-          const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, now + i * 0.07);
-          g.gain.setValueAtTime(0.14, now + i * 0.07);
-          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.22);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.24);
-        });
-      } else if (type === 'wrong') {
-        const osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(240, now);
-        osc.frequency.linearRampToValueAtTime(170, now + 0.2);
-        g.gain.setValueAtTime(0.14, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-        osc.connect(g); g.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.24);
-      } else if (type === 'flip') {
-        const osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(420, now);
-        osc.frequency.exponentialRampToValueAtTime(600, now + 0.06);
-        g.gain.setValueAtTime(0.06, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-        osc.connect(g); g.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.09);
-      } else if (type === 'fanfare') {
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      withAudioCtx((ctx, dest) => {
+        const now = ctx.currentTime;
+        if (type === 'correct') {
+          [523.25, 659.25, 783.99].forEach((f, i) => {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, now + i * 0.07);
+            g.gain.setValueAtTime(0.001, now + i * 0.07);
+            g.gain.linearRampToValueAtTime(0.24, now + i * 0.07 + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.24);
+            osc.connect(g); g.connect(dest);
+            osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.26);
+          });
+        } else if (type === 'wrong') {
           const osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(f, now + i * 0.1);
-          g.gain.setValueAtTime(0.16, now + i * 0.1);
-          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.35);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(now + i * 0.1); osc.stop(now + i * 0.1 + 0.38);
-        });
-      }
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(170, now + 0.2);
+          g.gain.setValueAtTime(0.22, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(g); g.connect(dest);
+          osc.start(now); osc.stop(now + 0.24);
+        } else if (type === 'flip') {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.06);
+          g.gain.setValueAtTime(0.14, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(g); g.connect(dest);
+          osc.start(now); osc.stop(now + 0.09);
+        } else if (type === 'fanfare') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, now + i * 0.1);
+            g.gain.setValueAtTime(0.26, now + i * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.36);
+            osc.connect(g); g.connect(dest);
+            osc.start(now + i * 0.1); osc.stop(now + i * 0.1 + 0.38);
+          });
+        }
+      });
     }
 
     // =========================================================================
@@ -2478,7 +2630,7 @@
             <div class="flip-card-front">
               <div class="card-top-row">
                 <span class="pronoun-pill ${pronounCls}">${item.pronoun}</span>
-                <button type="button" onclick="event.stopPropagation(); speakEn('${item.en}')" class="btn-tactile btn-speak-mini" aria-label="Putar suara ${item.en}" title="Putar Suara">
+                <button type="button" onclick="event.stopPropagation(); speakEn('${item.en}', null, this)" class="btn-tactile btn-speak-mini" aria-label="Putar suara ${item.en}" title="Putar Suara">
                   ${ICON_SPEAKER}
                 </button>
               </div>
@@ -2493,7 +2645,7 @@
             <div class="flip-card-back">
               <div class="card-top-row">
                 <span class="pronoun-pill ${pronounCls}">${item.pronoun}</span>
-                <button type="button" onclick="event.stopPropagation(); speakEn('${item.s1} ${item.s2}')" class="btn-tactile btn-speak-mini" aria-label="Dengar kalimat ${item.en}" title="Dengar Kalimat">
+                <button type="button" onclick="event.stopPropagation(); speakEn('${item.s1} ${item.s2}', null, this)" class="btn-tactile btn-speak-mini" aria-label="Dengar kalimat ${item.en}" title="Dengar Kalimat">
                   ${ICON_SPEAKER}
                 </button>
               </div>
@@ -2609,9 +2761,9 @@
       setTimeout(() => playListenTarget(false), 180);
     }
 
-    function playListenTarget(slow) {
+    function playListenTarget(slow, triggerEl = null) {
       if (!listenTarget) return;
-      speakEn(listenTarget.en, slow ? 0.58 : 0.9);
+      speakEn(listenTarget.en, slow ? 0.58 : 0.9, triggerEl);
     }
 
     function checkListenChoice(selectedId) {
@@ -2754,7 +2906,7 @@
       } else if (q.type === 'listen') {
         body.innerHTML = `
           <div class="toolbar-group">
-            <button type="button" onclick="speakEn('${q.target.en}', 0.9)" class="btn-tactile btn-listen-play" style="padding:10px 22px;font-size:17px;">
+            <button type="button" onclick="speakEn('${q.target.en}', 0.9, this)" class="btn-tactile btn-listen-play" style="padding:10px 22px;font-size:17px;">
               ${ICON_SPEAKER}
               <span>Putar Audio</span>
             </button>
@@ -3078,6 +3230,7 @@
     }
 
     function toggleSongPlay() {
+      unlockAudio();
       if (songPlaying) {
         stopSong();
       } else {
@@ -3114,20 +3267,36 @@
       l1.classList.toggle('is-singing', line === 1);
       l2.classList.toggle('is-singing', line === 2);
 
-      const ctx = getAudioCtx();
-      if (ctx) {
+      withAudioCtx((ctx, dest) => {
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
         const gain = ctx.createGain();
+        const overGain = ctx.createGain();
+
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.18, now);
+        overtone.type = 'sine';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.28, now + 0.015);
         gain.gain.exponentialRampToValueAtTime(0.001, now + durSec * 0.92);
+
+        overGain.gain.setValueAtTime(0.001, now);
+        overGain.gain.linearRampToValueAtTime(0.09, now + 0.01);
+        overGain.gain.exponentialRampToValueAtTime(0.001, now + durSec * 0.5);
+
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        overtone.connect(overGain);
+        gain.connect(dest);
+        overGain.connect(dest);
+
         osc.start(now);
+        overtone.start(now);
         osc.stop(now + durSec);
-      }
+        overtone.stop(now + durSec);
+      });
 
       songStep++;
       songTimer = setTimeout(playNextNote, durSec * 1000);
@@ -3138,6 +3307,7 @@
     // =========================================================================
     window.onload = function () {
       renderFlashcards();
+      preloadCoreAudio();
     };
   </script>
 </body>
