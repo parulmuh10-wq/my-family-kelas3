@@ -1535,15 +1535,15 @@
     }
 
     .song-modal-card {
-      width: min(720px, 100%);
+      width: min(860px, 100%);
       background-color: #FFFFFF;
       border: 3px solid var(--c-gold);
       box-shadow: 0 8px 0 var(--c-gold-lip);
       border-radius: 26px;
-      padding: 20px 24px;
+      padding: 18px 24px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .modal-head {
@@ -1610,16 +1610,142 @@
       background-color: #FFF8EB;
       border: 2.5px solid #F59E0B;
       border-radius: 20px;
-      padding: 16px 20px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
+    }
+
+    /* Animated 5-Finger Puppet Hand Stage */
+    .hand-puppet-stage {
+      position: relative;
+      width: 316px;
+      height: 244px;
+      flex-shrink: 0;
+      background-color: #FEF3C7;
+      border: 2.5px solid #F59E0B;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .finger-puppet {
+      position: absolute;
+      width: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: bottom center;
+      transform: rotate(var(--f-angle, 0deg));
+      transition: transform 220ms var(--ease-out), opacity 180ms ease, filter 180ms ease;
+      z-index: 3;
+      opacity: 0.78;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .finger-puppet:hover {
+        opacity: 0.96;
+      }
+    }
+
+    .finger-puppet.is-active {
+      opacity: 1;
+      z-index: 6;
+      transform: rotate(var(--f-angle, 0deg)) translateY(-8px) scale(1.07);
+    }
+
+    .hand-puppet-stage.is-singing .finger-puppet.is-active {
+      animation: fingerDance var(--song-beat-dur, 0.48s) ease-in-out infinite;
+    }
+
+    .finger-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background-color: var(--paper-soft);
+      border: 3px solid var(--f-color, #2563EB);
+      box-shadow: 0 3px 0 rgba(27, 36, 50, 0.18);
+      overflow: hidden;
+      flex-shrink: 0;
+      transform: rotate(calc(-1 * var(--f-angle, 0deg)));
+      transition: transform 220ms var(--ease-out), box-shadow 180ms ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .finger-puppet.is-active .finger-avatar {
+      border-width: 3.5px;
+      box-shadow: 0 0 0 4px #FBBF24, 0 4px 0 rgba(180, 83, 9, 0.35);
+    }
+
+    .finger-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      display: block;
+    }
+
+    .finger-stalk {
+      width: 30px;
+      flex: 1;
+      margin-top: -10px;
+      border-radius: 14px 14px 8px 8px;
+      background: linear-gradient(180deg, #FDE68A 0%, #FDE68A 45%, var(--f-color, #2563EB) 45%, var(--f-color, #2563EB) 100%);
+      border: 2.5px solid #92400E;
+    }
+
+    .hand-palm-wrap {
+      position: absolute;
+      left: 72px;
+      bottom: -4px;
+      width: 172px;
+      height: 110px;
+      z-index: 8;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .hand-palm-badge {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #FFFFFF;
+      border: 2px solid #92400E;
+      box-shadow: 0 2px 0 #B45309;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #78350F;
+      white-space: nowrap;
+    }
+
+    .karaoke-info-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .karaoke-active-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: #FFFFFF;
+      border: 2px solid #F59E0B;
+      border-radius: 16px;
+      padding: 8px 12px;
     }
 
     .karaoke-portrait {
-      width: 124px;
-      height: 124px;
-      border-radius: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
       background-color: var(--paper-soft);
       border: 2.5px solid #D97706;
       overflow: hidden;
@@ -1633,41 +1759,27 @@
       object-position: center 14%;
     }
 
-    .karaoke-hand {
-      width: 78px;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .karaoke-hand-label {
-      font-size: 11px;
-      font-weight: 900;
-      color: #92400E;
-      text-align: center;
-    }
-
     .karaoke-lyrics {
-      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .lyric-line {
       font-family: "Fredoka", sans-serif;
-      font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+      font-size: clamp(1.02rem, 1.45vw, 1.32rem);
       font-weight: 700;
       color: var(--ink);
-      padding: 6px 12px;
+      padding: 7px 12px;
       border-radius: 12px;
-      transition: background-color 150ms ease, color 150ms ease;
+      background-color: #FFFFFF;
+      border: 2px solid transparent;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
     }
 
     .lyric-line.is-singing {
       background-color: #FEF3C7;
+      border-color: #F59E0B;
       color: #B45309;
     }
 
@@ -1699,6 +1811,11 @@
       50% { transform: scale(1.06); }
     }
 
+    @keyframes fingerDance {
+      0%, 100% { transform: rotate(calc(var(--f-angle, 0deg) - 7deg)) translateY(-8px) scale(1.07); }
+      50%      { transform: rotate(calc(var(--f-angle, 0deg) + 8deg)) translateY(-15px) scale(1.11); }
+    }
+
     .anim-correct { animation: popCorrect 320ms var(--ease-out); }
     .anim-wrong { animation: shakeWrong 320ms ease-in-out; }
     .anim-beat { animation: pulseBeat 450ms ease-in-out infinite; }
@@ -1713,7 +1830,8 @@
       }
       .anim-correct,
       .anim-wrong,
-      .anim-beat {
+      .anim-beat,
+      .hand-puppet-stage.is-singing .finger-puppet.is-active {
         animation: none !important;
       }
     }
@@ -2209,30 +2327,58 @@
           </div>
 
           <div class="karaoke-stage">
-            <div id="song-char-wrap" class="karaoke-portrait">
-              <img id="song-char-img" src="./assets/father.jpg" alt="Daddy" />
+            <div id="hand-puppet-stage" class="hand-puppet-stage" aria-label="Interactive Finger Family hand puppets">
+              <!-- 0: Daddy (Thumb) -->
+              <button type="button" id="fp-0" onclick="selectVerse(0)" class="finger-puppet is-active" style="left:66px;bottom:34px;height:104px;--f-angle:-36deg;--f-color:#2563EB;" aria-label="Daddy - Thumb">
+                <span class="finger-avatar"><img src="./assets/father.jpg" alt="Daddy" /></span>
+                <span class="finger-stalk"></span>
+              </button>
+              <!-- 1: Mommy (Index) -->
+              <button type="button" id="fp-1" onclick="selectVerse(1)" class="finger-puppet" style="left:98px;bottom:70px;height:118px;--f-angle:-16deg;--f-color:#DB2777;" aria-label="Mommy - Index Finger">
+                <span class="finger-avatar"><img src="./assets/mother.jpg" alt="Mommy" /></span>
+                <span class="finger-stalk"></span>
+              </button>
+              <!-- 2: Brother (Middle) -->
+              <button type="button" id="fp-2" onclick="selectVerse(2)" class="finger-puppet" style="left:134px;bottom:76px;height:128px;--f-angle:0deg;--f-color:#EA580C;" aria-label="Brother - Middle Finger">
+                <span class="finger-avatar"><img src="./assets/brother.jpg" alt="Brother" /></span>
+                <span class="finger-stalk"></span>
+              </button>
+              <!-- 3: Sister (Ring) -->
+              <button type="button" id="fp-3" onclick="selectVerse(3)" class="finger-puppet" style="left:170px;bottom:70px;height:118px;--f-angle:16deg;--f-color:#7C3AED;" aria-label="Sister - Ring Finger">
+                <span class="finger-avatar"><img src="./assets/sister.jpg" alt="Sister" /></span>
+                <span class="finger-stalk"></span>
+              </button>
+              <!-- 4: Baby (Pinky) -->
+              <button type="button" id="fp-4" onclick="selectVerse(4)" class="finger-puppet" style="left:196px;bottom:54px;height:100px;--f-angle:32deg;--f-color:#0284C7;" aria-label="Baby - Pinky Finger">
+                <span class="finger-avatar"><img src="./assets/baby.jpg" alt="Baby" /></span>
+                <span class="finger-stalk"></span>
+              </button>
+
+              <!-- Hand Palm Overlay -->
+              <div class="hand-palm-wrap">
+                <svg viewBox="0 0 180 112" style="width:100%;height:100%;display:block;" aria-hidden="true">
+                  <path d="M40 110 L42 68 C28 58 22 40 36 32 C47 26 58 38 62 46 C64 26 78 20 96 20 C116 20 136 26 140 44 C150 38 166 46 162 68 L154 110 Z" fill="#FDE68A" stroke="#92400E" stroke-width="3.5" stroke-linejoin="round" />
+                  <path d="M58 66 Q98 56 134 68" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+                </svg>
+                <span id="finger-name-label" class="hand-palm-badge">Daddy • Thumb</span>
+              </div>
             </div>
 
-            <div class="karaoke-hand" aria-hidden="true">
-              <svg id="finger-hand-svg" viewBox="0 0 110 120" style="width:72px;height:78px">
-                <path d="M25 65 C22 86 35 106 58 106 C80 106 90 88 88 64 L88 52 L25 58 Z" fill="#FDE68A" stroke="#92400E" stroke-width="3" />
-                <!-- 0: Thumb (Daddy) -->
-                <rect id="f-pad-0" x="9" y="54" width="22" height="14" rx="7" transform="rotate(-28 20 61)" fill="#FDE68A" stroke="#92400E" stroke-width="2.5" />
-                <!-- 1: Index (Mommy) -->
-                <rect id="f-pad-1" x="28" y="18" width="13" height="40" rx="6.5" fill="#FDE68A" stroke="#92400E" stroke-width="2.5" />
-                <!-- 2: Middle (Brother) -->
-                <rect id="f-pad-2" x="45" y="10" width="13" height="46" rx="6.5" fill="#FDE68A" stroke="#92400E" stroke-width="2.5" />
-                <!-- 3: Ring (Sister) -->
-                <rect id="f-pad-3" x="62" y="17" width="13" height="41" rx="6.5" fill="#FDE68A" stroke="#92400E" stroke-width="2.5" />
-                <!-- 4: Pinky (Baby) -->
-                <rect id="f-pad-4" x="78" y="30" width="11" height="32" rx="5.5" fill="#FDE68A" stroke="#92400E" stroke-width="2.5" />
-              </svg>
-              <span id="finger-name-label" class="karaoke-hand-label">Thumb</span>
-            </div>
+            <div class="karaoke-info-col">
+              <div class="karaoke-active-bar">
+                <div id="song-char-wrap" class="karaoke-portrait">
+                  <img id="song-char-img" src="./assets/father.jpg" alt="Daddy" />
+                </div>
+                <div>
+                  <div id="song-active-title" class="font-display" style="font-size:20px;font-weight:700;color:var(--header-bg);line-height:1.15;">Daddy Finger</div>
+                  <div id="song-active-sub" style="font-size:12.5px;font-weight:800;color:var(--ink-muted);">Tap any finger picture or press Play Music</div>
+                </div>
+              </div>
 
-            <div class="karaoke-lyrics">
-              <p id="lyric-line-1" class="lyric-line">"Daddy finger, Daddy finger, where are you?"</p>
-              <p id="lyric-line-2" class="lyric-line">"Here I am, here I am. How do you do?"</p>
+              <div class="karaoke-lyrics">
+                <p id="lyric-line-1" class="lyric-line">"Daddy finger, Daddy finger, where are you?"</p>
+                <p id="lyric-line-2" class="lyric-line">"Here I am, here I am. How do you do?"</p>
+              </div>
             </div>
           </div>
 
@@ -3203,21 +3349,22 @@
       img.alt = v.name;
       document.getElementById('lyric-line-1').textContent = `"${v.name} finger, ${v.name} finger, where are you?"`;
       document.getElementById('lyric-line-2').textContent = `"Here I am, here I am. How do you do?"`;
-      document.getElementById('finger-name-label').textContent = v.finger;
+      document.getElementById('finger-name-label').textContent = `${v.name} • ${v.finger}`;
+      const activeTitle = document.getElementById('song-active-title');
+      if (activeTitle) activeTitle.textContent = `${v.name} Finger (${v.finger})`;
 
       VERSES.forEach((_, i) => {
         const b = document.getElementById(`verse-btn-${i}`);
-        b.classList.toggle('is-active', i === idx);
-        const pad = document.getElementById(`f-pad-${i}`);
-        if (pad) {
-          pad.setAttribute('fill', i === idx ? '#F43F5E' : '#FDE68A');
-          pad.setAttribute('stroke', i === idx ? '#881337' : '#92400E');
-        }
+        if (b) b.classList.toggle('is-active', i === idx);
+        const fp = document.getElementById(`fp-${i}`);
+        if (fp) fp.classList.toggle('is-active', i === idx);
       });
     }
 
     function setSongTempo(mult) {
       songTempoMult = mult;
+      const hand = document.getElementById('hand-puppet-stage');
+      if (hand) hand.style.setProperty('--song-beat-dur', `${(0.46 * mult).toFixed(2)}s`);
       const tNorm = document.getElementById('tempo-normal');
       const tSlow = document.getElementById('tempo-slow');
       if (mult === 1) {
@@ -3238,6 +3385,11 @@
         songStep = 0;
         document.getElementById('btn-song-play').innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause</span>`;
         document.getElementById('song-char-wrap').classList.add('anim-beat');
+        const hand = document.getElementById('hand-puppet-stage');
+        if (hand) {
+          hand.style.setProperty('--song-beat-dur', `${(0.46 * songTempoMult).toFixed(2)}s`);
+          hand.classList.add('is-singing');
+        }
         playNextNote();
       }
     }
@@ -3247,6 +3399,8 @@
       if (songTimer) clearTimeout(songTimer);
       document.getElementById('btn-song-play').innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Play Music</span>`;
       document.getElementById('song-char-wrap').classList.remove('anim-beat');
+      const hand = document.getElementById('hand-puppet-stage');
+      if (hand) hand.classList.remove('is-singing');
       document.getElementById('lyric-line-1').classList.remove('is-singing');
       document.getElementById('lyric-line-2').classList.remove('is-singing');
     }
