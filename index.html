@@ -1550,6 +1550,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       border-bottom: 2px solid #F3EAD8;
       padding-bottom: 10px;
     }
@@ -1579,6 +1581,65 @@
       background-color: #FFE4E6;
       color: #BE123C;
       border: 2px solid #FDA4AF;
+    }
+
+    .modal-mode-switch {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #F3EAD8;
+      padding: 3px;
+      border-radius: 12px;
+      border: 1.5px solid #D8C9B0;
+    }
+
+    .modal-mode-btn {
+      padding: 5px 12px;
+      border-radius: 9px;
+      font-family: "Fredoka", "Nunito", sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .modal-mode-btn.is-active {
+      background-color: var(--c-cobalt);
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 var(--c-cobalt-lip);
+    }
+
+    .yt-stage {
+      background-color: #FFF8EB;
+      border: 2.5px solid #F59E0B;
+      border-radius: 20px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .yt-track-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .yt-frame-wrap {
+      width: 100%;
+      height: 270px;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #0C3640;
+      border: 2px solid #D97706;
+    }
+
+    .yt-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
 
     .verse-tabs {
@@ -2306,18 +2367,25 @@
                 </svg>
               </div>
               <div>
-                <h2 id="song-modal-title" style="font-size:20px;font-weight:700;color:var(--ink);">Finger Family Song</h2>
+                <h2 id="song-modal-title" style="font-size:20px;font-weight:700;color:var(--ink);">Daddy Finger Song</h2>
                 <p style="font-size:12.5px;font-weight:800;color:var(--ink-muted);">Sing along and wiggle your fingers together!</p>
               </div>
             </div>
-            <button type="button" onclick="closeSongModal()" class="btn-tactile btn-modal-close" aria-label="Close song modal">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="modal-mode-switch" role="tablist" aria-label="Song playback mode">
+                <button type="button" id="song-tab-karaoke" onclick="setSongModalMode('karaoke')" class="btn-tactile modal-mode-btn is-active">5-Finger Karaoke</button>
+                <button type="button" id="song-tab-youtube" onclick="setSongModalMode('youtube')" class="btn-tactile modal-mode-btn">YouTube Video</button>
+              </div>
+              <button type="button" onclick="closeSongModal()" class="btn-tactile btn-modal-close" aria-label="Close song modal">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
           </div>
 
+          <div id="karaoke-mode-panel" style="display:flex;flex-direction:column;gap:12px;">
           <div class="verse-tabs">
             <button type="button" onclick="selectVerse(0)" id="verse-btn-0" class="btn-tactile verse-btn is-active">1. Daddy</button>
             <button type="button" onclick="selectVerse(1)" id="verse-btn-1" class="btn-tactile verse-btn">2. Mommy</button>
@@ -2398,6 +2466,23 @@
                 <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
                 <span>Stop</span>
               </button>
+            </div>
+          </div>
+          </div>
+
+          <div id="yt-mode-panel" class="yt-stage hidden">
+            <div class="yt-track-row">
+              <div class="toolbar-group" style="flex-wrap:wrap;">
+                <button type="button" id="yt-btn-0" onclick="selectYtSong(0)" class="btn-tactile verse-btn is-active">Daddy Finger (ChuChu TV)</button>
+                <button type="button" id="yt-btn-1" onclick="selectYtSong(1)" class="btn-tactile verse-btn">Finger Family Song</button>
+                <button type="button" id="yt-btn-2" onclick="selectYtSong(2)" class="btn-tactile verse-btn">Extended Family (Bounce Patrol)</button>
+              </div>
+              <a id="yt-ext-link" href="https://www.youtube.com/watch?v=xIPImto6ZzU" target="_blank" rel="noopener noreferrer" class="btn-tactile proj-btn-shuffle" style="padding:6px 12px;font-size:12px;text-decoration:none;">
+                Open in YouTube
+              </a>
+            </div>
+            <div class="yt-frame-wrap">
+              <iframe id="song-yt-iframe" title="Daddy Finger YouTube Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
           </div>
         </div>
@@ -3316,13 +3401,39 @@
       { name: 'Baby',    finger: 'Pinky Finger',  img: './assets/baby.jpg' }
     ];
 
+    // Authentic "Daddy Finger (Finger Family)" melody in C Major (4/4)
+    // Each note: [melodyHz (0 = rest), beats, lyricLine (1|2), chordHzArray?]
     const FINGER_MELODY = [
-      [392.00, 0.5, 1], [392.00, 0.5, 1], [329.63, 0.5, 1], [329.63, 0.5, 1],
-      [392.00, 0.5, 1], [392.00, 0.5, 1], [329.63, 0.5, 1], [329.63, 0.5, 1],
-      [293.66, 0.75, 1], [329.63, 0.75, 1], [392.00, 1.5, 1],
-      [440.00, 0.5, 2], [440.00, 0.5, 2], [392.00, 1.0, 2],
-      [349.23, 0.5, 2], [349.23, 0.5, 2], [329.63, 1.0, 2],
-      [293.66, 0.5, 2], [329.63, 0.5, 2], [349.23, 0.5, 2], [293.66, 0.5, 2], [261.63, 1.5, 2]
+      [261.63, 0.5, 1, [130.81, 196.00]],
+      [329.63, 0.5, 1],
+      [392.00, 0.5, 1],
+      [392.00, 0.5, 1],
+      [261.63, 0.5, 1, [130.81, 196.00]],
+      [329.63, 0.5, 1],
+      [392.00, 0.5, 1],
+      [392.00, 0.5, 1],
+      [440.00, 0.5, 1, [174.61, 220.00]],
+      [523.25, 0.5, 1],
+      [392.00, 2.0, 1, [130.81, 196.00]],
+      [0,      1.0, 1],
+
+      [523.25, 0.5, 2, [130.81, 196.00]],
+      [392.00, 0.5, 2],
+      [392.00, 1.0, 2],
+      [523.25, 0.5, 2, [130.81, 196.00]],
+      [392.00, 0.5, 2],
+      [392.00, 1.0, 2],
+      [293.66, 0.5, 2, [196.00, 246.94]],
+      [293.66, 0.5, 2],
+      [329.63, 0.5, 2],
+      [261.63, 1.75, 2, [130.81, 196.00]],
+      [0,      0.75, 2]
+    ];
+
+    const YT_SONGS = [
+      { id: 'xIPImto6ZzU', label: 'Daddy Finger (ChuChu TV)' },
+      { id: 'G6k7dChBaJ8', label: 'Finger Family Song' },
+      { id: 'uLUcKFL248M', label: 'Extended Family (Bounce Patrol)' }
     ];
 
     let currentVerse = 0;
@@ -3330,15 +3441,57 @@
     let songTempoMult = 1;
     let songStep = 0;
     let songTimer = null;
+    let songModalMode = 'karaoke';
+    let currentYtIdx = 0;
 
     function openSongModal() {
       document.getElementById('song-modal').classList.remove('hidden');
+      setSongModalMode(songModalMode);
       selectVerse(currentVerse);
     }
 
     function closeSongModal() {
       stopSong();
+      const frame = document.getElementById('song-yt-iframe');
+      if (frame) frame.src = '';
       document.getElementById('song-modal').classList.add('hidden');
+    }
+
+    function setSongModalMode(mode) {
+      songModalMode = mode;
+      const kPanel = document.getElementById('karaoke-mode-panel');
+      const yPanel = document.getElementById('yt-mode-panel');
+      const kTab = document.getElementById('song-tab-karaoke');
+      const yTab = document.getElementById('song-tab-youtube');
+      const frame = document.getElementById('song-yt-iframe');
+
+      if (mode === 'youtube') {
+        stopSong();
+        kPanel.classList.add('hidden');
+        yPanel.classList.remove('hidden');
+        kTab.classList.remove('is-active');
+        yTab.classList.add('is-active');
+        selectYtSong(currentYtIdx);
+      } else {
+        if (frame) frame.src = '';
+        yPanel.classList.add('hidden');
+        kPanel.classList.remove('hidden');
+        yTab.classList.remove('is-active');
+        kTab.classList.add('is-active');
+      }
+    }
+
+    function selectYtSong(idx) {
+      currentYtIdx = idx;
+      const item = YT_SONGS[idx];
+      const frame = document.getElementById('song-yt-iframe');
+      const ext = document.getElementById('yt-ext-link');
+      if (frame) frame.src = `https://www.youtube.com/embed/${item.id}?rel=0`;
+      if (ext) ext.href = `https://www.youtube.com/watch?v=${item.id}`;
+      YT_SONGS.forEach((_, i) => {
+        const b = document.getElementById(`yt-btn-${i}`);
+        if (b) b.classList.toggle('is-active', i === idx);
+      });
     }
 
     function selectVerse(idx) {
@@ -3413,44 +3566,62 @@
         selectVerse(currentVerse);
       }
 
-      const [freq, beats, line] = FINGER_MELODY[songStep];
-      const durSec = beats * 0.42 * songTempoMult;
+      const [freq, beats, line, chord] = FINGER_MELODY[songStep];
+      const durSec = beats * 0.44 * songTempoMult;
 
       const l1 = document.getElementById('lyric-line-1');
       const l2 = document.getElementById('lyric-line-2');
       l1.classList.toggle('is-singing', line === 1);
       l2.classList.toggle('is-singing', line === 2);
 
-      withAudioCtx((ctx, dest) => {
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const overtone = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const overGain = ctx.createGain();
+      if (freq > 0) {
+        withAudioCtx((ctx, dest) => {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const overtone = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const overGain = ctx.createGain();
 
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now);
-        overtone.type = 'sine';
-        overtone.frequency.setValueAtTime(freq * 2, now);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          overtone.type = 'sine';
+          overtone.frequency.setValueAtTime(freq * 2, now);
 
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.28, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + durSec * 0.92);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.28, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + durSec * 0.92);
 
-        overGain.gain.setValueAtTime(0.001, now);
-        overGain.gain.linearRampToValueAtTime(0.09, now + 0.01);
-        overGain.gain.exponentialRampToValueAtTime(0.001, now + durSec * 0.5);
+          overGain.gain.setValueAtTime(0.001, now);
+          overGain.gain.linearRampToValueAtTime(0.09, now + 0.01);
+          overGain.gain.exponentialRampToValueAtTime(0.001, now + durSec * 0.5);
 
-        osc.connect(gain);
-        overtone.connect(overGain);
-        gain.connect(dest);
-        overGain.connect(dest);
+          osc.connect(gain);
+          overtone.connect(overGain);
+          gain.connect(dest);
+          overGain.connect(dest);
 
-        osc.start(now);
-        overtone.start(now);
-        osc.stop(now + durSec);
-        overtone.stop(now + durSec);
-      });
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + durSec);
+          overtone.stop(now + durSec);
+
+          if (chord && chord.length) {
+            chord.forEach(cFreq => {
+              const cOsc = ctx.createOscillator();
+              const cGain = ctx.createGain();
+              cOsc.type = 'sine';
+              cOsc.frequency.setValueAtTime(cFreq, now);
+              cGain.gain.setValueAtTime(0.001, now);
+              cGain.gain.linearRampToValueAtTime(0.11, now + 0.02);
+              cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+              cOsc.connect(cGain);
+              cGain.connect(dest);
+              cOsc.start(now);
+              cOsc.stop(now + 0.58);
+            });
+          }
+        });
+      }
 
       songStep++;
       songTimer = setTimeout(playNextNote, durSec * 1000);
