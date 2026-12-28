@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#124E5B" />
-  <title>My Family • Media Interaktif Kelas 3 SD (16:9)</title>
+  <title>My Family • Interactive Media Grade 3 (16:9)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -1812,12 +1812,12 @@
             </div>
             <div>
               <h1 class="brand-title">My Family</h1>
-              <p class="brand-sub">Bahasa Inggris • Kelas 3 SD</p>
+              <p class="brand-sub">English • Grade 3</p>
             </div>
           </div>
 
-          <!-- 3 Tab Utama -->
-          <nav class="main-nav" aria-label="Menu Pembelajaran">
+          <!-- 3 Main Tabs -->
+          <nav class="main-nav" aria-label="Learning Menu">
             <button type="button" id="tab-flashcard" data-tab="flashcard" onclick="switchTab('flashcard')" class="btn-tactile nav-tab is-active">
               <span class="tab-dot" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1826,7 +1826,7 @@
                   <circle cx="10.5" cy="12" r="2" fill="currentColor" />
                 </svg>
               </span>
-              <span>Flashcard Interaktif</span>
+              <span>Flashcards</span>
             </button>
 
             <button type="button" id="tab-listen" data-tab="listen" onclick="switchTab('listen')" class="btn-tactile nav-tab">
@@ -1848,21 +1848,21 @@
                   <path d="M7 6H4a1 1 0 0 0-1 1v1a3 3 0 0 0 3 3h1M17 6h3a1 1 0 0 1 1 1v1a3 3 0 0 1-3 3h-1" />
                 </svg>
               </span>
-              <span>Kuis Seru</span>
+              <span>Fun Quiz</span>
             </button>
           </nav>
 
           <!-- Right Controls -->
           <div class="header-actions">
-            <button type="button" onclick="openSongModal()" class="btn-tactile btn-song" title="Pengiring Musik Lagu Finger Family">
+            <button type="button" onclick="openSongModal()" class="btn-tactile btn-song" title="Finger Family Music Accompaniment">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18V5l12-2v13" />
                 <circle cx="6" cy="18" r="3" fill="currentColor" />
                 <circle cx="18" cy="16" r="3" fill="currentColor" />
               </svg>
-              <span class="hide-xs">Lagu</span>
+              <span class="hide-xs">Song</span>
             </button>
-            <button type="button" id="btn-fullscreen" onclick="toggleFullscreen()" class="btn-tactile btn-fullscreen" title="Layar Penuh">
+            <button type="button" id="btn-fullscreen" onclick="toggleFullscreen()" class="btn-tactile btn-fullscreen" title="Fullscreen">
               <svg id="fs-icon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
               </svg>
@@ -1886,7 +1886,7 @@
         <section id="view-flashcard" class="view-panel">
           <div class="sub-toolbar">
             <div class="toolbar-group">
-              <span class="toolbar-label">Suara:</span>
+              <span class="toolbar-label">Voice:</span>
               <div class="segmented-pill">
                 <button type="button" id="speed-normal" onclick="setSpeechSpeed('normal')" class="btn-tactile seg-btn is-normal-active">
                   <svg class="icon" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1901,7 +1901,7 @@
                     <circle cx="20" cy="13" r="2" />
                     <path d="M6 15v3M10 15v3M14 15v3M18 15v3" />
                   </svg>
-                  Pelan
+                  Slow
                 </button>
               </div>
             </div>
@@ -1909,7 +1909,7 @@
             <div class="toolbar-group">
               <button type="button" id="btn-enrichment" onclick="toggleEnrichment()" class="btn-tactile toggle-pill">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span>Pengayaan (+3 Kata)</span>
+                <span>Extra Words (+3)</span>
               </button>
 
               <button type="button" id="btn-projector" onclick="toggleProjectorMode()" class="btn-tactile toggle-pill is-projector-btn">
@@ -1917,7 +1917,7 @@
                   <rect x="2" y="4" width="20" height="13" rx="2" />
                   <path d="M8 21h8M12 17v4" />
                 </svg>
-                <span id="projector-label">Mode Proyektor</span>
+                <span id="projector-label">Projector Mode</span>
               </button>
             </div>
           </div>
@@ -1933,11 +1933,11 @@
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M15 18l-6-6 6-6" />
                 </svg>
-                <span>Sebelumnya</span>
+                <span>Previous</span>
               </button>
               <span id="projector-counter" class="proj-counter tabular">1 / 6</span>
               <button type="button" onclick="nextProjectorCard()" class="btn-tactile proj-btn-next">
-                <span>Berikutnya</span>
+                <span>Next</span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
@@ -1950,7 +1950,7 @@
                   <line x1="15" y1="15" x2="21" y2="21" />
                   <line x1="4" y1="4" x2="9" y2="9" />
                 </svg>
-                <span>Acak</span>
+                <span>Shuffle</span>
               </button>
             </div>
           </div>
@@ -1967,7 +1967,7 @@
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" />
                   <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
                 </svg>
-                <span>Putar Ulang</span>
+                <span>Play Again</span>
               </button>
               <button type="button" onclick="playListenTarget(true)" class="btn-tactile btn-listen-slow">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1975,9 +1975,9 @@
                   <circle cx="20" cy="13" r="2" />
                   <path d="M6 15v3M10 15v3M14 15v3M18 15v3" />
                 </svg>
-                <span>Pelan</span>
+                <span>Slow</span>
               </button>
-              <p id="listen-status" class="listen-status">Dengarkan kata, lalu klik gambarnya!</p>
+              <p id="listen-status" class="listen-status">Listen to the word, then tap the picture!</p>
             </div>
 
             <div class="listen-right">
@@ -1985,10 +1985,10 @@
                 <svg class="icon" viewBox="0 0 24 24" fill="#F59E0B" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                 </svg>
-                <span>Bintang: <span id="listen-stars" class="tabular">0</span></span>
+                <span>Stars: <span id="listen-stars" class="tabular">0</span></span>
               </div>
               <button type="button" id="btn-listen-next" onclick="nextListenRound()" class="btn-tactile btn-listen-next">
-                <span>Soal Berikutnya</span>
+                <span>Next Word</span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
@@ -2000,15 +2000,15 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- TAB 3: KUIS SERU                                        -->
+        <!-- TAB 3: FUN QUIZ                                         -->
         <!-- ======================================================= -->
         <section id="view-quiz" class="view-panel hidden">
 
-          <!-- 3A. Menu Mode Kuis -->
+          <!-- 3A. Quiz Mode Menu -->
           <div id="quiz-menu" class="quiz-menu">
             <div class="quiz-menu-header">
-              <h2>Pilih Mode Kuis Seru!</h2>
-              <p>Cocok untuk latihan bersama di proyektor kelas maupun individu</p>
+              <h2>Choose Your Quiz Mode!</h2>
+              <p>Great for classroom projector practice or playing solo</p>
             </div>
 
             <button type="button" onclick="startQuiz('mixed')" class="btn-tactile quiz-hero-btn">
@@ -2021,12 +2021,12 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="quiz-hero-title">10 Soal Campuran (Lengkap)</div>
-                  <div class="quiz-hero-desc">Mencakup semua 5 jenis soal sesuai RPM Bab 2 My Family</div>
+                  <div class="quiz-hero-title">10 Mixed Questions (All Types)</div>
+                  <div class="quiz-hero-desc">Covers all 5 activity types for Chapter 2: My Family</div>
                 </div>
               </div>
               <span class="quiz-hero-cta">
-                <span>Mulai</span>
+                <span>Start</span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7" />
                 </svg>
@@ -2043,7 +2043,7 @@
                   </svg>
                 </div>
                 <span class="mode-title">Picture Choice</span>
-                <span class="mode-count">6 Soal</span>
+                <span class="mode-count">6 Questions</span>
               </button>
 
               <button type="button" onclick="startQuiz('listen')" class="btn-tactile quiz-mode-card" style="--m-bg:#F0FDF4;--m-border:#16A34A;--m-lip:#15803D;--m-accent:#16A34A;--m-ink:#14532D;">
@@ -2055,7 +2055,7 @@
                   </svg>
                 </div>
                 <span class="mode-title">Listen &amp; Choose</span>
-                <span class="mode-count">6 Soal</span>
+                <span class="mode-count">6 Questions</span>
               </button>
 
               <button type="button" onclick="startQuiz('pronoun')" class="btn-tactile quiz-mode-card" style="--m-bg:#FDF2F8;--m-border:#DB2777;--m-lip:#BE185D;--m-accent:#DB2777;--m-ink:#831843;">
@@ -2068,7 +2068,7 @@
                   </svg>
                 </div>
                 <span class="mode-title">He or She?</span>
-                <span class="mode-count">6 Soal</span>
+                <span class="mode-count">6 Questions</span>
               </button>
 
               <button type="button" onclick="startQuiz('complete')" class="btn-tactile quiz-mode-card" style="--m-bg:#FFFBEB;--m-border:#D97706;--m-lip:#B45309;--m-accent:#D97706;--m-ink:#78350F;">
@@ -2079,7 +2079,7 @@
                   </svg>
                 </div>
                 <span class="mode-title">Complete Sentence</span>
-                <span class="mode-count">6 Soal</span>
+                <span class="mode-count">6 Questions</span>
               </button>
 
               <button type="button" onclick="startQuiz('arrange')" class="btn-tactile quiz-mode-card" style="--m-bg:#F5F3FF;--m-border:#7C3AED;--m-lip:#6D28D9;--m-accent:#7C3AED;--m-ink:#4C1D95;">
@@ -2089,7 +2089,7 @@
                   </svg>
                 </div>
                 <span class="mode-title">Arrange Words</span>
-                <span class="mode-count">6 Soal</span>
+                <span class="mode-count">6 Questions</span>
               </button>
             </div>
           </div>
@@ -2104,7 +2104,7 @@
                   </svg>
                   <span>Menu</span>
                 </button>
-                <span id="quiz-progress-text" class="quiz-progress-label tabular">Soal 1/10</span>
+                <span id="quiz-progress-text" class="quiz-progress-label tabular">Question 1/10</span>
                 <span id="quiz-type-badge" class="quiz-type-badge">Picture Choice</span>
               </div>
 
@@ -2116,7 +2116,7 @@
                 <svg class="icon" viewBox="0 0 24 24" fill="#F59E0B" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                 </svg>
-                <span>Skor: <span id="quiz-score-live" class="tabular">0</span></span>
+                <span>Score: <span id="quiz-score-live" class="tabular">0</span></span>
               </div>
             </div>
 
@@ -2132,7 +2132,7 @@
                   </div>
                 </div>
                 <button type="button" onclick="nextQuestion()" class="btn-tactile btn-quiz-next">
-                  <span>Lanjut</span>
+                  <span>Next</span>
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M9 18l6-6-6-6" />
                   </svg>
@@ -2147,24 +2147,24 @@
             <div class="result-card">
               <div id="res-stars" class="res-stars-row"></div>
               <h2 id="res-title" class="res-title">Awesome Job!</h2>
-              <p id="res-subtitle" class="res-subtitle">Hebat sekali! Kamu sudah mengenal anggota keluarga.</p>
+              <p id="res-subtitle" class="res-subtitle">Amazing! You know your family words so well!</p>
 
               <div class="res-score-box">
-                <p class="res-score-label">Nilai Akhir</p>
+                <p class="res-score-label">Final Score</p>
                 <p id="res-score" class="res-score-num tabular">100</p>
-                <p id="res-detail" class="res-score-detail tabular">10 dari 10 soal benar</p>
+                <p id="res-detail" class="res-score-detail tabular">10 out of 10 correct</p>
               </div>
 
               <div class="res-actions">
                 <button type="button" onclick="showQuizMenu()" class="btn-tactile proj-btn-nav">
-                  <span>Pilih Mode</span>
+                  <span>Choose Mode</span>
                 </button>
                 <button type="button" onclick="startQuiz(currentQuizMode)" class="btn-tactile proj-btn-next">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="23 4 23 10 17 10" />
                     <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
                   </svg>
-                  <span>Main Lagi</span>
+                  <span>Play Again</span>
                 </button>
               </div>
             </div>
@@ -2174,7 +2174,7 @@
       </main>
 
       <!-- ========================================================= -->
-      <!-- MODAL PENGIRING MUSIK LAGU FINGER FAMILY                  -->
+      <!-- FINGER FAMILY SONG ACCOMPANIMENT MODAL                    -->
       <!-- ========================================================= -->
       <div id="song-modal" class="song-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="song-modal-title">
         <div class="song-modal-card">
@@ -2188,11 +2188,11 @@
                 </svg>
               </div>
               <div>
-                <h2 id="song-modal-title" style="font-size:20px;font-weight:700;color:var(--ink);">Pengiring Musik: Finger Family</h2>
-                <p style="font-size:12.5px;font-weight:800;color:var(--ink-muted);">Nyanyikan bersama sambil menggerakkan jari tangan!</p>
+                <h2 id="song-modal-title" style="font-size:20px;font-weight:700;color:var(--ink);">Finger Family Song</h2>
+                <p style="font-size:12.5px;font-weight:800;color:var(--ink-muted);">Sing along and wiggle your fingers together!</p>
               </div>
             </div>
-            <button type="button" onclick="closeSongModal()" class="btn-tactile btn-modal-close" aria-label="Tutup modal lagu">
+            <button type="button" onclick="closeSongModal()" class="btn-tactile btn-modal-close" aria-label="Close song modal">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="18" y1="6" x2="6" y2="18" />
                 <line x1="6" y1="6" x2="18" y2="18" />
@@ -2227,7 +2227,7 @@
                 <!-- 4: Pinky (Baby) -->
                 <rect id="f-pad-4" x="78" y="30" width="11" height="32" rx="5.5" fill="#FDE68A" stroke="#92400E" stroke-width="2.5" />
               </svg>
-              <span id="finger-name-label" class="karaoke-hand-label">Ibu Jari</span>
+              <span id="finger-name-label" class="karaoke-hand-label">Thumb</span>
             </div>
 
             <div class="karaoke-lyrics">
@@ -2240,13 +2240,13 @@
             <div class="toolbar-group">
               <span class="toolbar-label">Tempo:</span>
               <button type="button" id="tempo-normal" onclick="setSongTempo(1)" class="btn-tactile seg-btn is-normal-active" style="background-color:#F59E0B;color:#451A03;box-shadow:0 2px 0 #B45309;">Normal</button>
-              <button type="button" id="tempo-slow" onclick="setSongTempo(1.3)" class="btn-tactile seg-btn" style="background-color:#F3EAD8;color:#4A5568;">Pelan</button>
+              <button type="button" id="tempo-slow" onclick="setSongTempo(1.3)" class="btn-tactile seg-btn" style="background-color:#F3EAD8;color:#4A5568;">Slow</button>
             </div>
 
             <div class="toolbar-group">
               <button type="button" id="btn-song-play" onclick="toggleSongPlay()" class="btn-tactile btn-listen-slow" style="padding:9px 20px;font-size:15px;">
                 <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
-                <span>Putar Musik</span>
+                <span>Play Music</span>
               </button>
               <button type="button" onclick="stopSong()" class="btn-tactile proj-btn-nav" style="padding:9px 16px;">
                 <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
@@ -2539,7 +2539,7 @@
     document.addEventListener('fullscreenchange', () => {
       const label = document.getElementById('fs-label');
       if (label) {
-        label.textContent = document.fullscreenElement ? 'Keluar' : 'Fullscreen';
+        label.textContent = document.fullscreenElement ? 'Exit' : 'Fullscreen';
       }
     });
 
@@ -2608,14 +2608,14 @@
       if (isProjector) {
         grid.classList.add('hidden');
         proj.classList.remove('hidden');
-        label.textContent = 'Mode Grid';
+        label.textContent = 'Grid Mode';
         btn.classList.remove('is-projector-btn');
         btn.classList.add('is-projector-on');
         renderProjectorCard();
       } else {
         proj.classList.add('hidden');
         grid.classList.remove('hidden');
-        label.textContent = 'Mode Proyektor';
+        label.textContent = 'Projector Mode';
         btn.classList.remove('is-projector-on');
         btn.classList.add('is-projector-btn');
       }
@@ -2625,12 +2625,12 @@
       const pronounCls = item.pronoun === 'He' ? 'pronoun-he' : item.pronoun === 'She' ? 'pronoun-she' : 'pronoun-both';
 
       return `
-        <div class="flip-card" style="${cardThemeVars(item.id)}" role="button" tabindex="0" aria-label="Kartu ${item.en} (${item.idName}). Klik untuk membalik" onclick="handleCardFlip(this, '${item.en}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleCardFlip(this,'${item.en}');}">
+        <div class="flip-card" style="${cardThemeVars(item.id)}" role="button" tabindex="0" aria-label="Card ${item.en} (${item.idName}). Tap to flip" onclick="handleCardFlip(this, '${item.en}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleCardFlip(this,'${item.en}');}">
           <div class="flip-card-inner">
             <div class="flip-card-front">
               <div class="card-top-row">
                 <span class="pronoun-pill ${pronounCls}">${item.pronoun}</span>
-                <button type="button" onclick="event.stopPropagation(); speakEn('${item.en}', null, this)" class="btn-tactile btn-speak-mini" aria-label="Putar suara ${item.en}" title="Putar Suara">
+                <button type="button" onclick="event.stopPropagation(); speakEn('${item.en}', null, this)" class="btn-tactile btn-speak-mini" aria-label="Play audio for ${item.en}" title="Play Voice">
                   ${ICON_SPEAKER}
                 </button>
               </div>
@@ -2645,7 +2645,7 @@
             <div class="flip-card-back">
               <div class="card-top-row">
                 <span class="pronoun-pill ${pronounCls}">${item.pronoun}</span>
-                <button type="button" onclick="event.stopPropagation(); speakEn('${item.s1} ${item.s2}', null, this)" class="btn-tactile btn-speak-mini" aria-label="Dengar kalimat ${item.en}" title="Dengar Kalimat">
+                <button type="button" onclick="event.stopPropagation(); speakEn('${item.s1} ${item.s2}', null, this)" class="btn-tactile btn-speak-mini" aria-label="Listen to sentences for ${item.en}" title="Listen to Sentences">
                   ${ICON_SPEAKER}
                 </button>
               </div>
@@ -2657,7 +2657,7 @@
                   <p class="sentence-line-2">"${item.s2}"</p>
                 </div>
               </div>
-              <span class="flip-cue">Ketuk kartu untuk balik</span>
+              <span class="flip-cue">Tap card to flip</span>
             </div>
           </div>
         </div>
@@ -2737,7 +2737,7 @@
       grid.innerHTML = CORE_FAMILY.map(item => `
         <button type="button" id="lp-${item.id}" style="${cardThemeVars(item.id)}" onclick="checkListenChoice('${item.id}')" class="listen-tile">
           <div class="portrait-mat" style="margin:0 auto;">
-            <img src="${item.img}" alt="Anggota keluarga" />
+            <img src="${item.img}" alt="Family member" />
           </div>
           <span class="listen-label">?</span>
         </button>
@@ -2756,7 +2756,7 @@
       listenTarget = next;
 
       const status = document.getElementById('listen-status');
-      status.textContent = 'Dengarkan kata, lalu klik gambarnya!';
+      status.textContent = 'Listen to the word, then tap the picture!';
       status.className = 'listen-status';
       setTimeout(() => playListenTarget(false), 180);
     }
@@ -2777,14 +2777,14 @@
         document.getElementById('listen-stars').textContent = listenStars;
         playSfx('correct');
         btn.classList.add('anim-correct', 'is-correct');
-        btn.querySelector('.listen-label').textContent = `${listenTarget.en} (${listenTarget.idName})`;
-        status.textContent = `Benar! Itu ${listenTarget.en} (${listenTarget.idName})!`;
+        btn.querySelector('.listen-label').textContent = listenTarget.en;
+        status.textContent = `Great job! That is ${listenTarget.en}!`;
         status.className = 'listen-status is-good';
         listenAutoTimer = setTimeout(() => nextListenRound(), 1600);
       } else {
         playSfx('wrong');
         btn.classList.add('anim-wrong', 'is-wrong');
-        status.textContent = 'Belum tepat, coba dengarkan lagi ya!';
+        status.textContent = 'Not quite! Listen and try again!';
         status.className = 'listen-status is-warn';
         setTimeout(() => {
           btn.classList.remove('anim-wrong', 'is-wrong');
@@ -2818,10 +2818,10 @@
       const options = shuffle([target, ...distractors]);
 
       if (type === 'picture') {
-        return { type: 'picture', badge: 'Picture Choice', target, options, answerText: `${target.en} (${target.idName})` };
+        return { type: 'picture', badge: 'Picture Choice', target, options, answerText: target.en };
       }
       if (type === 'listen') {
-        return { type: 'listen', badge: 'Listen & Choose', target, options, answerText: `${target.en} (${target.idName})` };
+        return { type: 'listen', badge: 'Listen & Choose', target, options, answerText: target.en };
       }
       if (type === 'pronoun') {
         return { type: 'pronoun', badge: 'He or She?', target, correct: target.pronoun, answerText: target.s2 };
@@ -2879,7 +2879,7 @@
       const q = quizList[qIdx];
       const total = quizList.length;
 
-      document.getElementById('quiz-progress-text').textContent = `Soal ${qIdx + 1}/${total}`;
+      document.getElementById('quiz-progress-text').textContent = `Question ${qIdx + 1}/${total}`;
       document.getElementById('quiz-type-badge').textContent = q.badge;
       document.getElementById('quiz-score-live').textContent = qScore;
       document.getElementById('quiz-progress-bar').style.width = `${((qIdx + 1) / total) * 100}%`;
@@ -2892,12 +2892,12 @@
       if (q.type === 'picture') {
         body.innerHTML = `
           <h2 class="quiz-question-title">
-            Pilih gambar untuk: <span class="quiz-highlight-word">"${q.target.en}"</span>
+            Choose the picture for: <span class="quiz-highlight-word">"${q.target.en}"</span>
           </h2>
           <div class="quiz-pic-grid">
             ${q.options.map(opt => `
               <button type="button" data-val="${opt.id}" onclick="checkChoice(this, '${opt.id}', '${q.target.id}')" class="q-opt btn-tactile quiz-pic-opt">
-                <img src="${opt.img}" alt="Pilihan gambar" />
+                <img src="${opt.img}" alt="Family option" />
               </button>
             `).join('')}
           </div>
@@ -2908,16 +2908,16 @@
           <div class="toolbar-group">
             <button type="button" onclick="speakEn('${q.target.en}', 0.9, this)" class="btn-tactile btn-listen-play" style="padding:10px 22px;font-size:17px;">
               ${ICON_SPEAKER}
-              <span>Putar Audio</span>
+              <span>Play Audio</span>
             </button>
             <button type="button" onclick="speakEn('${q.target.en}', 0.58)" class="btn-tactile btn-listen-slow" style="padding:10px 18px;font-size:15px;">
-              <span>Pelan</span>
+              <span>Slow</span>
             </button>
           </div>
           <div class="quiz-pic-grid">
             ${q.options.map(opt => `
               <button type="button" data-val="${opt.id}" onclick="checkChoice(this, '${opt.id}', '${q.target.id}')" class="q-opt btn-tactile quiz-pic-opt">
-                <img src="${opt.img}" alt="Pilihan gambar" />
+                <img src="${opt.img}" alt="Family option" />
               </button>
             `).join('')}
           </div>
@@ -2930,10 +2930,10 @@
               <div class="quiz-portrait-box">
                 <img src="${q.target.img}" alt="${q.target.en}" />
               </div>
-              <p class="font-display" style="font-size:20px;font-weight:700;color:var(--ink);">${q.target.en} (${q.target.idName})</p>
+              <p class="font-display" style="font-size:20px;font-weight:700;color:var(--ink);">${q.target.en}</p>
             </div>
             <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
-              <h2 class="quiz-question-title">Pilih He atau She?</h2>
+              <h2 class="quiz-question-title">Choose He or She?</h2>
               <div class="pronoun-choice-row">
                 <button type="button" data-val="He" onclick="checkChoice(this, 'He', '${q.correct}')" class="q-opt btn-tactile btn-pronoun-he">He</button>
                 <button type="button" data-val="She" onclick="checkChoice(this, 'She', '${q.correct}')" class="q-opt btn-tactile btn-pronoun-she">She</button>
@@ -2965,12 +2965,12 @@
             <div class="quiz-portrait-box" style="width:128px;height:128px;">
               <img src="${q.target.img}" alt="${q.target.en}" />
             </div>
-            <h2 class="quiz-question-title">Susun kata menjadi kalimat yang benar!</h2>
+            <h2 class="quiz-question-title">Put the words in the right order!</h2>
           </div>
           <div id="arr-box" class="arrange-dropzone"></div>
           <div id="arr-bank" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;"></div>
           <button type="button" id="btn-arr-check" onclick="checkArrange()" disabled class="btn-tactile btn-check-arrange">
-            <span>Periksa Jawaban</span>
+            <span>Check Answer</span>
           </button>
         `;
         renderArrange();
@@ -2984,7 +2984,7 @@
       const btn = document.getElementById('btn-arr-check');
 
       if (arranged.length === 0) {
-        box.innerHTML = `<span style="font-size:14px;font-weight:800;color:#0369A1;">Klik kata di bawah untuk menyusun kalimat...</span>`;
+        box.innerHTML = `<span style="font-size:14px;font-weight:800;color:#0369A1;">Tap the words below to build the sentence...</span>`;
       } else {
         box.innerHTML = arranged.map(c => `
           <button type="button" onclick="removeChip(${c.id})" class="btn-tactile arrange-chip-selected">${c.text}</button>
@@ -3060,12 +3060,12 @@
         playSfx('correct');
         fb.className = 'quiz-feedback is-good';
         icon.innerHTML = ICON_CHECK;
-        title.textContent = 'Benar! Hebat sekali!';
+        title.textContent = 'Correct! Awesome job!';
       } else {
         playSfx('wrong');
         fb.className = 'quiz-feedback is-bad';
         icon.innerHTML = ICON_BULB;
-        title.textContent = 'Kurang tepat, jawaban yang benar:';
+        title.textContent = 'Not quite! The right answer is:';
       }
 
       detail.textContent = answerText;
@@ -3088,13 +3088,13 @@
       const total = quizList.length;
       const finalScore = Math.round((qScore / total) * 100);
       document.getElementById('res-score').textContent = finalScore;
-      document.getElementById('res-detail').textContent = `${qScore} dari ${total} soal benar`;
+      document.getElementById('res-detail').textContent = `${qScore} out of ${total} correct`;
 
-      let starCount = 1, title = 'Good Try!', sub = 'Bagus! Yuk ulangi Flashcard supaya makin hafal.';
+      let starCount = 1, title = 'Good Try!', sub = 'Nice try! Review the Flashcards to practice more.';
       if (finalScore >= 80) {
-        starCount = 3; title = 'Awesome Job!'; sub = 'Luar biasa! Kamu sangat mahir mengenal anggota keluarga!';
+        starCount = 3; title = 'Awesome Job!'; sub = 'Amazing! You know your family words so well!';
       } else if (finalScore >= 50) {
-        starCount = 2; title = 'Great Work!'; sub = 'Keren! Sedikit latihan lagi pasti dapat nilai 100!';
+        starCount = 2; title = 'Great Work!'; sub = 'Great job! A little more practice and you will get 100!';
       }
 
       document.getElementById('res-stars').innerHTML = Array.from({ length: starCount }, () => ICON_STAR_GOLD).join('');
@@ -3163,11 +3163,11 @@
     // 8. PENGIRING MUSIK LAGU FINGER FAMILY (WEB AUDIO SYNTH)
     // =========================================================================
     const VERSES = [
-      { name: 'Daddy',   finger: 'Ibu Jari',     img: './assets/father.jpg' },
-      { name: 'Mommy',   finger: 'Jari Telunjuk', img: './assets/mother.jpg' },
-      { name: 'Brother', finger: 'Jari Tengah',   img: './assets/brother.jpg' },
-      { name: 'Sister',  finger: 'Jari Manis',    img: './assets/sister.jpg' },
-      { name: 'Baby',    finger: 'Kelingking',    img: './assets/baby.jpg' }
+      { name: 'Daddy',   finger: 'Thumb',         img: './assets/father.jpg' },
+      { name: 'Mommy',   finger: 'Index Finger',  img: './assets/mother.jpg' },
+      { name: 'Brother', finger: 'Middle Finger', img: './assets/brother.jpg' },
+      { name: 'Sister',  finger: 'Ring Finger',   img: './assets/sister.jpg' },
+      { name: 'Baby',    finger: 'Pinky Finger',  img: './assets/baby.jpg' }
     ];
 
     const FINGER_MELODY = [
@@ -3236,7 +3236,7 @@
       } else {
         songPlaying = true;
         songStep = 0;
-        document.getElementById('btn-song-play').innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Jeda</span>`;
+        document.getElementById('btn-song-play').innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause</span>`;
         document.getElementById('song-char-wrap').classList.add('anim-beat');
         playNextNote();
       }
@@ -3245,7 +3245,7 @@
     function stopSong() {
       songPlaying = false;
       if (songTimer) clearTimeout(songTimer);
-      document.getElementById('btn-song-play').innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Putar Musik</span>`;
+      document.getElementById('btn-song-play').innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Play Music</span>`;
       document.getElementById('song-char-wrap').classList.remove('anim-beat');
       document.getElementById('lyric-line-1').classList.remove('is-singing');
       document.getElementById('lyric-line-2').classList.remove('is-singing');
